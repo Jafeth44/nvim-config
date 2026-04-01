@@ -12,55 +12,71 @@ vim.keymap.set("n", "k", function()
 	return vim.v.count == 0 and "gk" or "k"
 end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
-
 local map = vim.keymap.set
 
 -- Explorer
 -- Explorer always on the left
 map("n", "<leader>e", function()
-  Snacks.explorer({ win = { position = "left" } })
+	Snacks.explorer({ win = { position = "left" } })
 end, { desc = "Toggle Explorer" })
 
 map("t", "<leader>e", function()
-  Snacks.explorer({ win = { position = "left" } })
+	Snacks.explorer({ win = { position = "left" } })
 end, { desc = "Toggle Explorer" })
 
 -- Terminal always on the bottom
 map("n", "<c-/>", function()
-  Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
+	Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
 end, { desc = "Toggle Terminal" })
 
 map("t", "<c-/>", function()
-  Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
+	Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
 end, { desc = "Toggle Terminal" })
 
 -- Picker
-map("n", "<leader><space>", function() Snacks.picker.smart() end,    { desc = "Smart Find Files" })
-map("n", "<leader>,",       function() Snacks.picker.buffers() end,  { desc = "Buffers" })
-map("n", "<leader>/",       function() Snacks.picker.grep() end,     { desc = "Grep" })
+map("n", "<leader><space>", function()
+	Snacks.picker.smart()
+end, { desc = "Smart Find Files" })
+map("n", "<leader>,", function()
+	Snacks.picker.buffers()
+end, { desc = "Buffers" })
+map("n", "<leader>/", function()
+	Snacks.picker.grep()
+end, { desc = "Grep" })
 
 -- Notifier
-map("n", "<leader>n",  function() Snacks.notifier.show_history() end, { desc = "Notification History" })
-map("n", "<leader>un", function() Snacks.notifier.hide() end,         { desc = "Dismiss All" })
-
+map("n", "<leader>n", function()
+	Snacks.notifier.show_history()
+end, { desc = "Notification History" })
+map("n", "<leader>un", function()
+	Snacks.notifier.hide()
+end, { desc = "Dismiss All" })
 
 -- Lazygit
-map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
+map("n", "<leader>gg", function()
+	Snacks.lazygit()
+end, { desc = "Lazygit" })
 
 -- Buffer delete
-map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffer" })
+map("n", "<leader>bd", function()
+	Snacks.bufdelete()
+end, { desc = "Delete Buffer" })
 
 -- Git browse
-map({ "n", "v" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Git Browse" })
+map({ "n", "v" }, "<leader>gB", function()
+	Snacks.gitbrowse()
+end, { desc = "Git Browse" })
 
 -- Word references
-map("n", "]]", function() Snacks.words.jump(vim.v.count1) end,  { desc = "Next Reference" })
-map("n", "[[", function() Snacks.words.jump(-vim.v.count1) end, { desc = "Prev Reference" })
+map("n", "]]", function()
+	Snacks.words.jump(vim.v.count1)
+end, { desc = "Next Reference" })
+map("n", "[[", function()
+	Snacks.words.jump(-vim.v.count1)
+end, { desc = "Prev Reference" })
 
 -- Exit
-
-map("n", "<leader>qq", function() quit() end, { desc = "Exit" })
-
+map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
 
 map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Move to down window" })
@@ -71,3 +87,16 @@ map("t", "<C-h>", "<C-\\><C-n><C-w>h", { desc = "Move to left window" })
 map("t", "<C-j>", "<C-\\><C-n><C-w>j", { desc = "Move to down window" })
 map("t", "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Move to up window" })
 map("t", "<C-l>", "<C-\\><C-n><C-w>l", { desc = "Move to right window" })
+
+-- Window management
+map("n", "<leader>wd", "<C-w>c", { desc = "Delete Window" })
+map("n", "<leader>ws", "<C-w>s", { desc = "Split Window Below" })
+map("n", "<leader>wv", "<C-w>v", { desc = "Split Window Right" })
+map("n", "<leader>wo", "<C-w>o", { desc = "Close Other Windows" })
+map("n", "<leader>w=", "<C-w>=", { desc = "Equalize Windows" })
+
+-- Resize
+map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase Height" })
+map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease Height" })
+map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Width" })
+map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Width" })

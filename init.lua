@@ -1,9 +1,10 @@
-vim.opt.termguicolors = true
-vim.cmd.colorscheme("habamax")
+vim.g.mapleader = " " -- space for leader
+vim.g.maplocalleader = " " -- space for localleader
 
 -- ========================================
 -- OPTIONS
 -- ========================================
+vim.opt.termguicolors = true
 vim.opt.number = true -- line number
 vim.opt.relativenumber = true -- relative line numbers
 vim.opt.cursorline = true -- highlight current line
@@ -79,3 +80,9 @@ vim.opt.wildmode = "longest:full,full" -- complete longest common match, full co
 vim.opt.diffopt:append("linematch:60") -- improve diff display
 vim.opt.redrawtime = 10000 -- increase neovim redraw tolerance
 vim.opt.maxmempattern = 20000 -- increase max memory
+vim.opt.laststatus = 3
+
+-- Load extra configurations and plugins
+require("config.keymaps")
+require("config.options")
+require("plugins")

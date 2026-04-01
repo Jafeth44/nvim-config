@@ -1,0 +1,73 @@
+-- ============================================================================
+-- KEYMAPS
+-- ============================================================================
+vim.g.mapleader = " " -- space for leader
+vim.g.maplocalleader = " " -- space for localleader
+
+-- better movement in wrapped text
+vim.keymap.set("n", "j", function()
+	return vim.v.count == 0 and "gj" or "j"
+end, { expr = true, silent = true, desc = "Down (wrap-aware)" })
+vim.keymap.set("n", "k", function()
+	return vim.v.count == 0 and "gk" or "k"
+end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
+
+
+local map = vim.keymap.set
+
+-- Explorer
+-- Explorer always on the left
+map("n", "<leader>e", function()
+  Snacks.explorer({ win = { position = "left" } })
+end, { desc = "Toggle Explorer" })
+
+map("t", "<leader>e", function()
+  Snacks.explorer({ win = { position = "left" } })
+end, { desc = "Toggle Explorer" })
+
+-- Terminal always on the bottom
+map("n", "<c-/>", function()
+  Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
+end, { desc = "Toggle Terminal" })
+
+map("t", "<c-/>", function()
+  Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
+end, { desc = "Toggle Terminal" })
+
+-- Picker
+map("n", "<leader><space>", function() Snacks.picker.smart() end,    { desc = "Smart Find Files" })
+map("n", "<leader>,",       function() Snacks.picker.buffers() end,  { desc = "Buffers" })
+map("n", "<leader>/",       function() Snacks.picker.grep() end,     { desc = "Grep" })
+
+-- Notifier
+map("n", "<leader>n",  function() Snacks.notifier.show_history() end, { desc = "Notification History" })
+map("n", "<leader>un", function() Snacks.notifier.hide() end,         { desc = "Dismiss All" })
+
+
+-- Lazygit
+map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
+
+-- Buffer delete
+map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffer" })
+
+-- Git browse
+map({ "n", "v" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Git Browse" })
+
+-- Word references
+map("n", "]]", function() Snacks.words.jump(vim.v.count1) end,  { desc = "Next Reference" })
+map("n", "[[", function() Snacks.words.jump(-vim.v.count1) end, { desc = "Prev Reference" })
+
+-- Exit
+
+map("n", "<leader>qq", function() quit() end, { desc = "Exit" })
+
+
+map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
+map("n", "<C-j>", "<C-w>j", { desc = "Move to down window" })
+map("n", "<C-k>", "<C-w>k", { desc = "Move to up window" })
+map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
+
+map("t", "<C-h>", "<C-\\><C-n><C-w>h", { desc = "Move to left window" })
+map("t", "<C-j>", "<C-\\><C-n><C-w>j", { desc = "Move to down window" })
+map("t", "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Move to up window" })
+map("t", "<C-l>", "<C-\\><C-n><C-w>l", { desc = "Move to right window" })

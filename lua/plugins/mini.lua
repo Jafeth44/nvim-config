@@ -1,0 +1,53 @@
+vim.pack.add({ "https://github.com/echasnovski/mini.nvim" })
+
+require("mini.pairs").setup()
+require("mini.surround").setup()
+require("mini.ai").setup({
+  n_lines = 500,
+  custom_textobjects = {
+    -- whole buffer
+    g = function()
+      local from = { line = 1, col = 1 }
+      local to = {
+        line = vim.fn.line("$"),
+        col = math.max(vim.fn.getline("$"):len(), 1),
+      }
+      return { from = from, to = to }
+    end,
+    -- treesitter text objects
+    o = require("mini.ai").gen_spec.treesitter({
+      a = { "@block.outer", "@conditional.outer", "@loop.outer" },
+      i = { "@block.inner", "@conditional.inner", "@loop.inner" },
+    }),
+    f = require("mini.ai").gen_spec.treesitter({
+      a = "@function.outer",
+      i = "@function.inner",
+    }),
+    c = require("mini.ai").gen_spec.treesitter({
+      a = "@class.outer",
+      i = "@class.inner",
+    }),
+    t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
+    d = { "%f[%d]%d+" }, -- digits
+    e = { -- word with case
+      {
+        "%u[%l%d]+%f[^%l%d]",
+        "%f[%S][%l%d]+%f[^%l%d]",
+        "%f[%P][%l%d]+%f[^%l%d]",
+        "^[%l%d]+%f[^%l%d]",
+      },
+      "^().*()$",
+    },
+    u = require("mini.ai").gen_spec.function_call(), -- function call
+    U = require("mini.ai").gen_spec.function_call({ name_pattern = "[%w_]" }), -- function call without dot
+  },
+})
+require("mini.comment").setup()
+require("mini.move").setup()
+require("mini.bufremove").setup()
+require("mini.cursorword").setup()
+require("mini.indentscope").setup()
+require("mini.jump").setup()
+require("mini.jump2d").setup()
+require("mini.splitjoin").setup()
+require("mini.trailspace").setup()

@@ -39,9 +39,9 @@ vim.opt.fillchars = { eob = " " } -- hide "~" on empty lines
 
 local undodir = vim.fn.expand("~/.vim/undodir")
 if
-  vim.fn.isdirectory(undodir) == 0 -- create undodir if nonexistent
+	vim.fn.isdirectory(undodir) == 0 -- create undodir if nonexistent
 then
-  vim.fn.mkdir(undodir, "p")
+	vim.fn.mkdir(undodir, "p")
 end
 
 vim.opt.backup = false -- do not create a backup file
@@ -85,4 +85,5 @@ vim.opt.laststatus = 3
 -- Load extra configurations and plugins
 require("config.keymaps")
 require("config.options")
+require("config.diagnostics")
 require("plugins")

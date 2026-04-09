@@ -25,7 +25,7 @@ require("blink.cmp").setup({
 				treesitter = { "lsp" },
 			},
 		},
-		ghost_text = { enabled = true },
+		ghost_text = { enabled = false },
 	},
 	sources = {
 		default = { "lsp", "path", "snippets", "buffer" },

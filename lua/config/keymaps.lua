@@ -57,7 +57,11 @@ map("n", "<leader>gg", function()
 	Snacks.lazygit()
 end, { desc = "Lazygit" })
 
--- Buffer delete
+-- Buffers
+map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+
+map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+
 map("n", "<leader>bd", function()
 	Snacks.bufdelete()
 end, { desc = "Delete Buffer" })
@@ -100,3 +104,21 @@ map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase Height" })
 map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease Height" })
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Width" })
 map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Width" })
+
+-- Escape from insert with jk
+map("i", "jk", "<Esc>", { desc = "Escape insert" })
+map("v", "jk", "<Esc>", { desc = "Escape insert" })
+
+-- Move in insert mode
+map("i", "<C-h>", "<Left>", { desc = "Move left" })
+map("i", "<C-l>", "<Right>", { desc = "Move right" })
+map("i", "<C-j>", "<Down>", { desc = "Move down" })
+map("i", "<C-k>", "<Up>", { desc = "Move up" })
+
+-- Word movement
+map("i", "<C-b>", "<C-o>b") -- back a word
+map("i", "<C-w>", "<C-o>w") -- forward a word
+
+-- Line movement
+map("i", "<C-a>", "<C-o>^") -- start of line
+map("i", "<C-e>", "<C-o>$") -- end of lin

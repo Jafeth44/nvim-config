@@ -1,19 +1,32 @@
 vim.pack.add({
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
+	"https://github.com/nvim-treesitter/nvim-treesitter",
 })
 
 require("nvim-treesitter").setup({
-  ensure_installed = {
-    "lua", "vim", "vimdoc",
-    "javascript", "typescript", "tsx",
-    "html", "css",
-    "json", "yaml", "toml",
-    "markdown", "markdown_inline",
-    "bash",
-    "swift",
-    "dart",
-  },
-  highlight = { enable = true },
-  indent = { enable = true },
+	-- quita highlight = { enable = true }, ya no funciona
+	install_dir = vim.fn.stdpath("data") .. "/site",
+})
+
+-- Activar treesitter highlight por filetype
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = {
+		"lua",
+		"vim",
+		"javascript",
+		"typescript",
+		"tsx",
+		"html",
+		"css",
+		"json",
+		"yaml",
+		"toml",
+		"markdown",
+		"bash",
+		"swift",
+		"dart",
+		"java",
+	},
+	callback = function()
+		vim.treesitter.start()
+	end,
 })

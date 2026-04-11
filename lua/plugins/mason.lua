@@ -1,56 +1,55 @@
 vim.pack.add({
-  "https://github.com/williamboman/mason.nvim",
-  "https://github.com/williamboman/mason-lspconfig.nvim",
-  "https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/williamboman/mason.nvim",
+	"https://github.com/williamboman/mason-lspconfig.nvim",
+	"https://github.com/neovim/nvim-lspconfig",
 })
 
 require("mason").setup({
-  ui = {
-    border = "rounded",
-    icons = {
-      package_installed = "✓",
-      package_pending = "➜",
-      package_uninstalled = "✗",
-    },
-  },
+	ui = {
+		border = "rounded",
+		icons = {
+			package_installed = "✓",
+			package_pending = "➜",
+			package_uninstalled = "✗",
+		},
+	},
 })
 
 require("mason-lspconfig").setup({
-  ensure_installed = {
-    "ts_ls",
-    "lua_ls",
-    "html",
-    "cssls",
-    "omnisharp",
-    "jdtls",
-  },
-  automatic_installation = true,
+	ensure_installed = {
+		"lua_ls",
+		"html",
+		"cssls",
+		"omnisharp",
+		"jdtls",
+	},
+	automatic_installation = true,
 })
 
 local on_attach = function(_, buffer)
-  local map = vim.keymap.set
-  map("n", "gd",         vim.lsp.buf.definition,      { buffer = buffer, desc = "Go to Definition" })
-  map("n", "gr",         vim.lsp.buf.references,      { buffer = buffer, desc = "References" })
-  map("n", "gI",         vim.lsp.buf.implementation,  { buffer = buffer, desc = "Go to Implementation" })
-  map("n", "gy",         vim.lsp.buf.type_definition, { buffer = buffer, desc = "Go to Type Definition" })
-  map("n", "K",          vim.lsp.buf.hover,           { buffer = buffer, desc = "Hover" })
-  map("n", "<leader>ca", vim.lsp.buf.code_action,     { buffer = buffer, desc = "Code Action" })
-  map("n", "<leader>cr", vim.lsp.buf.rename,          { buffer = buffer, desc = "Rename" })
-  map("n", "<leader>cf", vim.lsp.buf.format,          { buffer = buffer, desc = "Format" })
-  map("n", "]d",         vim.diagnostic.goto_next,    { buffer = buffer, desc = "Next Diagnostic" })
-  map("n", "[d",         vim.diagnostic.goto_prev,    { buffer = buffer, desc = "Prev Diagnostic" })
-  map("n", "<leader>cd", vim.diagnostic.open_float,   { buffer = buffer, desc = "Line Diagnostics" })
+	local map = vim.keymap.set
+	map("n", "gd", vim.lsp.buf.definition, { buffer = buffer, desc = "Go to Definition" })
+	map("n", "gr", vim.lsp.buf.references, { buffer = buffer, desc = "References" })
+	map("n", "gI", vim.lsp.buf.implementation, { buffer = buffer, desc = "Go to Implementation" })
+	map("n", "gy", vim.lsp.buf.type_definition, { buffer = buffer, desc = "Go to Type Definition" })
+	map("n", "K", vim.lsp.buf.hover, { buffer = buffer, desc = "Hover" })
+	map("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = buffer, desc = "Code Action" })
+	map("n", "<leader>cr", vim.lsp.buf.rename, { buffer = buffer, desc = "Rename" })
+	map("n", "<leader>cf", vim.lsp.buf.format, { buffer = buffer, desc = "Format" })
+	map("n", "]d", vim.diagnostic.goto_next, { buffer = buffer, desc = "Next Diagnostic" })
+	map("n", "[d", vim.diagnostic.goto_prev, { buffer = buffer, desc = "Prev Diagnostic" })
+	map("n", "<leader>cd", vim.diagnostic.open_float, { buffer = buffer, desc = "Line Diagnostics" })
 end
 
 -- Lua
 vim.lsp.config("lua_ls", {
-  on_attach = on_attach,
-  settings = {
-    Lua = {
-      diagnostics = { globals = { "vim", "Snacks" } },
-      workspace = { checkThirdParty = false },
-    },
-  },
+	on_attach = on_attach,
+	settings = {
+		Lua = {
+			diagnostics = { globals = { "vim", "Snacks" } },
+			workspace = { checkThirdParty = false },
+		},
+	},
 })
 
 -- TypeScript/JavaScript
@@ -75,12 +74,12 @@ vim.lsp.config("dartls", { on_attach = on_attach })
 vim.lsp.config("sourcekit", { on_attach = on_attach })
 
 vim.lsp.enable({
-  "lua_ls",
-  "ts_ls",
-  "html",
-  "cssls",
-  "omnisharp",
-  "jdtls",
-  "dartls",
-  "sourcekit",
+	"lua_ls",
+	"ts_ls",
+	"html",
+	"cssls",
+	"omnisharp",
+	"jdtls",
+	"dartls",
+	"sourcekit",
 })

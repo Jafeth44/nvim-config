@@ -19,6 +19,14 @@ require("blink.cmp").setup({
 			auto_show_delay_ms = 200,
 			window = { border = "rounded" },
 		},
+		list = {
+			selection = {
+				preselect = false,
+			},
+		},
+		accept = {
+			auto_brackets = { enabled = true },
+		},
 		menu = {
 			border = "rounded",
 			draw = {

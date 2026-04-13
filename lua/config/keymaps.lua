@@ -1,15 +1,15 @@
 -- ============================================================================
 -- KEYMAPS
 -- ============================================================================
-vim.g.mapleader = " " -- space for leader
+vim.g.mapleader = " "      -- space for leader
 vim.g.maplocalleader = " " -- space for localleader
 
 -- better movement in wrapped text
 vim.keymap.set("n", "j", function()
-	return vim.v.count == 0 and "gj" or "j"
+  return vim.v.count == 0 and "gj" or "j"
 end, { expr = true, silent = true, desc = "Down (wrap-aware)" })
 vim.keymap.set("n", "k", function()
-	return vim.v.count == 0 and "gk" or "k"
+  return vim.v.count == 0 and "gk" or "k"
 end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
 local map = vim.keymap.set
@@ -17,44 +17,44 @@ local map = vim.keymap.set
 -- Explorer
 -- Explorer always on the left
 map("n", "<leader>e", function()
-	Snacks.explorer({ win = { position = "left" } })
+  Snacks.explorer({ win = { position = "left" } })
 end, { desc = "Toggle Explorer" })
 
 map("t", "<leader>e", function()
-	Snacks.explorer({ win = { position = "left" } })
+  Snacks.explorer({ win = { position = "left" } })
 end, { desc = "Toggle Explorer" })
 
 -- Terminal always on the bottom
 map("n", "<c-/>", function()
-	Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
+  Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = "> Terminal" } } })
 end, { desc = "Toggle Terminal" })
 
 map("t", "<c-/>", function()
-	Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = " " } } })
+  Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = "> Terminal" } } })
 end, { desc = "Toggle Terminal" })
 
 -- Picker
 map("n", "<leader><space>", function()
-	Snacks.picker.smart()
+  Snacks.picker.smart()
 end, { desc = "Smart Find Files" })
 map("n", "<leader>,", function()
-	Snacks.picker.buffers()
+  Snacks.picker.buffers()
 end, { desc = "Buffers" })
 map("n", "<leader>/", function()
-	Snacks.picker.grep()
+  Snacks.picker.grep()
 end, { desc = "Grep" })
 
 -- Notifier
 map("n", "<leader>n", function()
-	Snacks.notifier.show_history()
+  Snacks.notifier.show_history()
 end, { desc = "Notification History" })
 map("n", "<leader>un", function()
-	Snacks.notifier.hide()
+  Snacks.notifier.hide()
 end, { desc = "Dismiss All" })
 
 -- Lazygit
 map("n", "<leader>gg", function()
-	Snacks.lazygit()
+  Snacks.lazygit()
 end, { desc = "Lazygit" })
 
 -- Buffers
@@ -63,20 +63,20 @@ map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 
 map("n", "<leader>bd", function()
-	Snacks.bufdelete()
+  Snacks.bufdelete()
 end, { desc = "Delete Buffer" })
 
 -- Git browse
 map({ "n", "v" }, "<leader>gB", function()
-	Snacks.gitbrowse()
+  Snacks.gitbrowse()
 end, { desc = "Git Browse" })
 
 -- Word references
 map("n", "]]", function()
-	Snacks.words.jump(vim.v.count1)
+  Snacks.words.jump(vim.v.count1)
 end, { desc = "Next Reference" })
 map("n", "[[", function()
-	Snacks.words.jump(-vim.v.count1)
+  Snacks.words.jump(-vim.v.count1)
 end, { desc = "Prev Reference" })
 
 -- Exit
@@ -122,3 +122,43 @@ map("i", "<C-w>", "<C-o>w") -- forward a word
 -- Line movement
 map("i", "<C-a>", "<C-o>^") -- start of line
 map("i", "<C-e>", "<C-o>$") -- end of lin
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local bufnr = args.buf
+    local map = function(mode, lhs, rhs, desc)
+      vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+    end
+
+    -- Code actions
+    map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
+    map("v", "<leader>ca", vim.lsp.buf.code_action, "Code action (range)")
+
+    -- Rename
+    map("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+
+    -- Diagnostics
+    map("n", "<leader>cd", vim.diagnostic.open_float, "Line diagnostics")
+    map("n", "[d", vim.diagnostic.goto_prev, "Prev diagnostic")
+    map("n", "]d", vim.diagnostic.goto_next, "Next diagnostic")
+
+    -- Navigation
+    map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+    map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+    map("n", "gr", vim.lsp.buf.references, "References")
+    map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
+    map("n", "gy", vim.lsp.buf.type_definition, "Go to type definition")
+
+    -- Hover / signature
+    map("n", "K", vim.lsp.buf.hover, "Hover docs")
+    map("n", "gK", vim.lsp.buf.signature_help, "Signature help")
+
+    -- Format
+    map("n", "<leader>cf", function()
+      vim.lsp.buf.format({ async = true })
+    end, "Format file")
+    map("v", "<leader>cf", function()
+      vim.lsp.buf.format({ async = true })
+    end, "Format range")
+  end,
+})

@@ -3,12 +3,12 @@ vim.pack.add({ "https://github.com/echasnovski/mini.nvim" })
 require("mini.pairs").setup()
 require("mini.surround").setup({
   mappings = {
-    add            = "gsa",
-    delete         = "gsd",
-    replace        = "gsr",
-    find           = "gsf",
-    find_left      = "gsF",
-    highlight      = "gsh",
+    add = "gsa",
+    delete = "gsd",
+    replace = "gsr",
+    find = "gsf",
+    find_left = "gsF",
+    highlight = "gsh",
     update_n_lines = "gsn",
   },
 })
@@ -38,8 +38,8 @@ require("mini.ai").setup({
       i = "@class.inner",
     }),
     t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
-    d = { "%f[%d]%d+" }, -- digits
-    e = { -- word with case
+    d = { "%f[%d]%d+" },                                              -- digits
+    e = {                                                             -- word with case
       {
         "%u[%l%d]+%f[^%l%d]",
         "%f[%S][%l%d]+%f[^%l%d]",
@@ -48,7 +48,7 @@ require("mini.ai").setup({
       },
       "^().*()$",
     },
-    u = require("mini.ai").gen_spec.function_call(), -- function call
+    u = require("mini.ai").gen_spec.function_call(),                         -- function call
     U = require("mini.ai").gen_spec.function_call({ name_pattern = "[%w_]" }), -- function call without dot
   },
 })
@@ -56,8 +56,10 @@ require("mini.comment").setup()
 require("mini.move").setup()
 require("mini.bufremove").setup()
 require("mini.cursorword").setup()
-require("mini.indentscope").setup()
-require("mini.jump").setup()
-require("mini.jump2d").setup()
+require("mini.icons").setup()
+require("mini.indentscope").setup({
+  symbol = "│",
+})
+vim.api.nvim_set_hl(0, "MiniIndentscopeSymbolOff", { link = "MiniIndentscopeSymbol" })
 require("mini.splitjoin").setup()
 require("mini.trailspace").setup()

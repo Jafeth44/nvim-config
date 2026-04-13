@@ -199,7 +199,7 @@ Managed via Mason with automatic installation. Configured using Neovim 0.12's na
 ### Setup
 
 ```bash
-git clone https://github.com/yourusername/nvim-config ~/.config/nvim
+git clone https://github.com/Jafeth44/nvim-config ~/.config/nvim
 nvim
 ```
 

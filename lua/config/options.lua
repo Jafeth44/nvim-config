@@ -33,6 +33,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "python",
     "go",
     "rust",
+    "swift",
   },
   callback = function()
     vim.opt_local.tabstop = 4
@@ -65,6 +66,19 @@ vim.api.nvim_create_autocmd("ColorScheme", {
             italic = true,
           })
         )
+      end
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = function()
+    local buffers = vim.fn.getbufinfo({ buflisted = 1 })
+
+    if #buffers == 1 then
+      local ft = vim.bo[buffers[1].bufnr].filetype
+      if ft == "snacks_explorer" then
+        vim.cmd("qa")
       end
     end
   end,

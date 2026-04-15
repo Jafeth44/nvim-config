@@ -38,8 +38,8 @@ require("mini.ai").setup({
       i = "@class.inner",
     }),
     t = { "<([%p%w]-)%f[^<%w][^<>]->.-</%1>", "^<.->().*()</[^/]->$" }, -- tags
-    d = { "%f[%d]%d+" },                                              -- digits
-    e = {                                                             -- word with case
+    d = { "%f[%d]%d+" },                                                -- digits
+    e = {                                                               -- word with case
       {
         "%u[%l%d]+%f[^%l%d]",
         "%f[%S][%l%d]+%f[^%l%d]",
@@ -48,7 +48,7 @@ require("mini.ai").setup({
       },
       "^().*()$",
     },
-    u = require("mini.ai").gen_spec.function_call(),                         -- function call
+    u = require("mini.ai").gen_spec.function_call(),                           -- function call
     U = require("mini.ai").gen_spec.function_call({ name_pattern = "[%w_]" }), -- function call without dot
   },
 })
@@ -56,7 +56,33 @@ require("mini.comment").setup()
 require("mini.move").setup()
 require("mini.bufremove").setup()
 require("mini.cursorword").setup()
-require("mini.icons").setup()
+require("mini.icons").setup({
+  file = {
+    [".eslintrc.js"] = { glyph = "󰱺", hl = "MiniIconsYellow" },
+    [".node-version"] = { glyph = "", hl = "MiniIconsGreen" },
+    [".project"] = { glyph = "󰈮", hl = "MiniIconsGreen" },
+    [".prettierrc"] = { glyph = "", hl = "MiniIconsPurple" },
+    [".yarnrc.yml"] = { glyph = "", hl = "MiniIconsBlue" },
+    ["eslint.config.js"] = { glyph = "󰱺", hl = "MiniIconsYellow" },
+    ["package.json"] = { glyph = "", hl = "MiniIconsGreen" },
+    ["tsconfig.json"] = { glyph = "", hl = "MiniIconsAzure" },
+    ["tsconfig.build.json"] = { glyph = "", hl = "MiniIconsAzure" },
+    ["yarn.lock"] = { glyph = "", hl = "MiniIconsBlue" },
+    ["bun.lock"] = { glyph = "", hl = "MiniIconsGrey" },
+    ["pom.xml"] = { glyph = "", hl = "MiniIconsRed" },
+  },
+  extension = {
+    ["ts"] = { glyph = "", hl = "MiniIconsAzure" },
+    ["js"] = { glyph = "", hl = "MiniIconsYellow" },
+    ["java"] = { glyph = "", hl = "MiniIconsRed" },
+    ["class"] = { glyph = "", hl = "MiniIconsOrange" },
+    ["dart"] = { glyph = "", hl = "MiniIconsBlue" },
+    ["css"] = { glyph = "", hl = "MiniIconsPurple" },
+  },
+  directory = {
+    ["config"] = { glyph = "󱁿", hl = "MiniIconsYellow" }
+  }
+})
 require("mini.indentscope").setup({
   symbol = "│",
 })

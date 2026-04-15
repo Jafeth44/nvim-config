@@ -131,7 +131,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     -- Code actions
-    map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
+    vim.keymap.set("n", "<leader>ca", function()
+      vim.lsp.buf.code_action({
+        context = {
+          only = { "quickfix", "refactor", "source" },
+          triggerKind = 2, -- 1 = invoked, 2 = automatic (context-aware)
+        },
+      })
+    end, { desc = "Code action" })
+
     map("v", "<leader>ca", vim.lsp.buf.code_action, "Code action (range)")
 
     -- Rename

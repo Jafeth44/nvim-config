@@ -61,7 +61,9 @@ vim.lsp.config("cssls", { on_attach = on_attach })
 -- C#
 vim.lsp.config("omnisharp", { on_attach = on_attach })
 
--- Java
+-- Java (con soporte de Lombok)
+local lombok_jar = vim.fn.expand("~/.local/share/nvim/mason/packages/jdtls/lombok.jar")
+vim.env.JDTLS_JVM_ARGS = "-javaagent:" .. lombok_jar
 vim.lsp.config("jdtls", { on_attach = on_attach })
 
 -- Dart (comes with Flutter SDK, not managed by mason)

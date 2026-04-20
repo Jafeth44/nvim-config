@@ -73,11 +73,14 @@ require("mini.icons").setup({
   },
   extension = {
     ["ts"] = { glyph = "", hl = "MiniIconsAzure" },
+    ["cs"] = { glyph = "", hl = "MiniIconsBlue" },
     ["js"] = { glyph = "", hl = "MiniIconsYellow" },
     ["java"] = { glyph = "", hl = "MiniIconsRed" },
     ["class"] = { glyph = "", hl = "MiniIconsOrange" },
     ["dart"] = { glyph = "", hl = "MiniIconsBlue" },
     ["css"] = { glyph = "", hl = "MiniIconsPurple" },
+    ["slnx"] = { glyph = "", hl = "MiniIconsPurple" },
+    ["csproj"] = { glyph = "", hl = "MiniIconsBlue" },
   },
   directory = {
     ["config"] = { glyph = "󱁿", hl = "MiniIconsYellow" }

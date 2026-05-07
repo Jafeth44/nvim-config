@@ -74,6 +74,8 @@ require("mini.icons").setup({
   extension = {
     ["ts"] = { glyph = "", hl = "MiniIconsAzure" },
     ["cs"] = { glyph = "", hl = "MiniIconsBlue" },
+    ["razor"] = { glyph = "󱦗", hl = "MiniIconsBlue" },
+    ["cshtml"] = { glyph = "󱦗", hl = "MiniIconsBlue" },
     ["js"] = { glyph = "", hl = "MiniIconsYellow" },
     ["java"] = { glyph = "", hl = "MiniIconsRed" },
     ["class"] = { glyph = "", hl = "MiniIconsOrange" },
@@ -81,6 +83,7 @@ require("mini.icons").setup({
     ["css"] = { glyph = "", hl = "MiniIconsPurple" },
     ["slnx"] = { glyph = "", hl = "MiniIconsPurple" },
     ["csproj"] = { glyph = "", hl = "MiniIconsBlue" },
+    ["properties"] = { glyph = "", hl = "MiniIconsGrey" },
   },
   directory = {
     ["config"] = { glyph = "󱁿", hl = "MiniIconsYellow" }

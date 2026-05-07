@@ -1,4 +1,4 @@
-vim.pack.add({ "https://github.com/saghen/blink.cmp" })
+vim.pack.add({ { src = "https://github.com/saghen/blink.cmp", version = "v1" } })
 
 require("blink.cmp").setup({
   keymap = {
@@ -37,6 +37,19 @@ require("blink.cmp").setup({
   },
   sources = {
     default = { "lsp", "path", "snippets", "buffer" },
+    providers = {
+      lsp = {
+        async = true,
+        timeout_ms = 5000,
+      },
+      snippets = {
+        opts = {
+          extended_filetypes = {
+            razor = { "html", "css", "javascript" },
+          },
+        },
+      },
+    },
   },
   signature = {
     enabled = true,

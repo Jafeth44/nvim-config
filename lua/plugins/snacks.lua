@@ -19,7 +19,7 @@ require("snacks").setup({
     sources = {
       explorer = {
         layout = {
-          auto_hide = { "input" },
+          autohide = { "input" },
           layout = {
             width = 35,
           }

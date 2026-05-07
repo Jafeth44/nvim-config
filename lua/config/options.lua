@@ -28,6 +28,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "java",
     "c",
+    "cs",
     "cpp",
     "csharp",
     "python",
@@ -47,7 +48,7 @@ vim.api.nvim_set_hl(0, "YankHighlight", { bg = "#FF8800", fg = "#555555" })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank({ higroup = "YankHighlight", timeout = 300 })
+    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 300 })
   end,
 })
 
@@ -81,5 +82,12 @@ vim.api.nvim_create_autocmd("BufEnter", {
         vim.cmd("qa")
       end
     end
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "razor", "cs" },
+  callback = function()
+    vim.treesitter.start()
   end,
 })

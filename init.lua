@@ -67,20 +67,15 @@ vim.opt.clipboard:append("unnamedplus") -- use system clipboard
 vim.opt.modifiable = true               -- allow buffer modifications
 vim.opt.encoding = "utf-8"              -- set encoding
 
--- Folding: requires treesitter available at runtime; safe fallback if not
-vim.opt.foldmethod = "expr"                          -- use expression for folding
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- use treesitter for folding
-vim.opt.foldlevel = 99                               -- start with all folds open
+vim.opt.splitbelow = true               -- horizontal splits go below
+vim.opt.splitright = true               -- vertical splits go right
 
-vim.opt.splitbelow = true                            -- horizontal splits go below
-vim.opt.splitright = true                            -- vertical splits go right
-
-vim.opt.wildmenu = true                              -- tab completion
+vim.opt.wildmenu = true                 -- tab completion
 vim.opt.wildmode =
-"longest:full,full"                                  -- complete longest common match, full completion list, cycle through with Tab
-vim.opt.diffopt:append("linematch:60")               -- improve diff display
-vim.opt.redrawtime = 10000                           -- increase neovim redraw tolerance
-vim.opt.maxmempattern = 20000                        -- increase max memory
+"longest:full,full"                     -- complete longest common match, full completion list, cycle through with Tab
+vim.opt.diffopt:append("linematch:60")  -- improve diff display
+vim.opt.redrawtime = 10000              -- increase neovim redraw tolerance
+vim.opt.maxmempattern = 20000           -- increase max memory
 vim.opt.laststatus = 3
 
 -- Load extra configurations and plugins

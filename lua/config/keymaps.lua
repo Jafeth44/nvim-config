@@ -24,6 +24,14 @@ map("t", "<leader>e", function()
   Snacks.explorer({ win = { position = "left" } })
 end, { desc = "Toggle Explorer" })
 
+map("n", "<leader>E", function()
+  Snacks.explorer({ win = { position = "left" } })
+end, { desc = "Toggle Explorer" })
+
+map("t", "<leader>E", function()
+  Snacks.explorer({ win = { position = "left" } })
+end, { desc = "Toggle Explorer" })
+
 -- Terminal always on the bottom
 map("n", "<c-/>", function()
   Snacks.terminal(nil, { win = { position = "bottom", wo = { winbar = "> Terminal" } } })
@@ -51,11 +59,6 @@ end, { desc = "Notification History" })
 map("n", "<leader>un", function()
   Snacks.notifier.hide()
 end, { desc = "Dismiss All" })
-
--- Lazygit
-map("n", "<leader>gg", function()
-  Snacks.lazygit()
-end, { desc = "Lazygit" })
 
 -- Buffers
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
@@ -108,6 +111,8 @@ map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Width" }
 -- Escape from insert with jk
 map("i", "jk", "<Esc>", { desc = "Escape insert" })
 map("v", "jk", "<Esc>", { desc = "Escape insert" })
+map("i", "JK", "<Esc>", { desc = "Escape insert" })
+map("v", "JK", "<Esc>", { desc = "Escape insert" })
 
 -- Move in insert mode
 map("i", "<C-h>", "<Left>", { desc = "Move left" })
@@ -121,7 +126,7 @@ map("i", "<C-w>", "<C-o>w") -- forward a word
 
 -- Line movement
 map("i", "<C-a>", "<C-o>^") -- start of line
-map("i", "<C-e>", "<C-o>$") -- end of lin
+map("i", "<C-e>", "<C-o>$") -- end of line
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)

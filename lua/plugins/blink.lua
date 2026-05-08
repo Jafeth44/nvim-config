@@ -3,10 +3,9 @@ vim.pack.add({ { src = "https://github.com/saghen/blink.cmp", version = "v1" } }
 require("blink.cmp").setup({
   keymap = {
     preset = "default",
-    ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
-    ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-    ["<CR>"] = { "accept", "fallback" },
-    ["<C-e>"] = { "hide" },
+    ["<Tab>"] = { "accept", "fallback" },
+    ["<CR>"] = { "fallback" },
+    ["<C-x>"] = { "show", "hide", "fallback" },
     ["<C-k>"] = { "show_signature", "fallback" },
   },
   appearance = {
@@ -21,7 +20,7 @@ require("blink.cmp").setup({
     },
     list = {
       selection = {
-        preselect = false,
+        preselect = true,
       },
     },
     accept = {

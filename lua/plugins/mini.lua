@@ -53,7 +53,18 @@ require("mini.ai").setup({
   },
 })
 require("mini.comment").setup()
-require("mini.move").setup()
+require("mini.move").setup({
+  mappings = {
+    left       = "",
+    right      = "",
+    down       = "<A-j>",
+    up         = "<A-k>",
+    line_left  = "",
+    line_right = "",
+    line_down  = "<A-j>",
+    line_up    = "<A-k>",
+  },
+})
 require("mini.bufremove").setup()
 require("mini.cursorword").setup()
 require("mini.icons").setup({

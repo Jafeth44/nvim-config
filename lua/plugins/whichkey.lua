@@ -25,6 +25,9 @@ require("which-key").setup({
       Space = "󱁐 ",
     },
   },
+  defer = function(ctx)
+    return ctx.mode == "V" or ctx.mode == "<C-V>" or ctx.mode == "v"
+  end,
 })
 
 require("which-key").add({

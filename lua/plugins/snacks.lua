@@ -7,7 +7,7 @@ require("snacks").setup({
     enabled = true,
     trash = true,
   },
-  indent = { enabled = true },
+  indent = { enabled = true, scope = { enabled = false } },
   input = { enabled = true },
   notifier = { enabled = true },
   quickfile = { enabled = true },
@@ -21,7 +21,7 @@ require("snacks").setup({
         layout = {
           autohide = { "input" },
           layout = {
-            width = 35,
+            width = 38,
           }
         }
       }

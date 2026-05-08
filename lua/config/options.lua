@@ -43,32 +43,10 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- highling a la hora de hacer yank
-vim.api.nvim_set_hl(0, "YankHighlight", { bg = "#FF8800", fg = "#555555" })
-
+-- highlight a la hora de hacer yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 300 })
-  end,
-})
-
--- se asegura que las keywords tengan el highlight deseado
-vim.api.nvim_create_autocmd("ColorScheme", {
-  pattern = "tokyonight*",
-  callback = function()
-    for _, group in ipairs(vim.fn.getcompletion("@keyword", "highlight")) do
-      local ok, existing = pcall(vim.api.nvim_get_hl, 0, { name = group, link = false })
-      if ok and type(existing) == "table" then
-        vim.api.nvim_set_hl(
-          0,
-          group,
-          vim.tbl_extend("force", existing, {
-            bold = true,
-            italic = true,
-          })
-        )
-      end
-    end
+    vim.highlight.on_yank({ higroup = "YankFlash", timeout = 200 })
   end,
 })
 

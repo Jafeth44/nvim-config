@@ -5,6 +5,7 @@ local rainbow = require("rainbow-delimiters")
 vim.g.rainbow_delimiters = {
   strategy = {
     [""] = rainbow.strategy["global"],
+    ["html"] = rainbow.strategy["noop"],
   },
   query = {
     [""] = "rainbow-delimiters",

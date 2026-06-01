@@ -36,13 +36,14 @@ local cyan          = "#7ee787" -- entity.name.tag, support.class.component
 local green         = "#7ee787" -- markup.quote, regexp escape
 local yellow        = "#ffa657" -- entity.name, variable (types/names)
 local orange        = "#ff7b72" -- keyword, storage, constant.other.placeholder
+local altorange     = "#ffc885" -- keyword, storage, constant.other.placeholder
 local red           = "#ffa198" -- invalid.*
 local babygreen     = "#63d6c1" -- string (the 2026 theme uses light blue for strings)
 -- Special
 local accent        = "#3994BC" -- focus border, badge, active borders
 local linehl        = "#242526" -- editor.lineHighlightBackground
 local cursor        = "#BBBEBF" -- editorCursor.foreground
-local graypurple    = "#a6a5f2" -- custom: classes / types / interfaces
+local graypurple    = "#a5b6f2" -- custom: classes / types / interfaces
 
 -- ── Utility ────────────────────────────────────────────────────────────────
 local function hi(name, opts)
@@ -248,7 +249,7 @@ hi("@keyword", { fg = orange, bold = true, italic = true })
 hi("@keyword.coroutine", { fg = orange, bold = true, italic = true })
 hi("@keyword.function", { fg = orange, bold = true, italic = true })
 hi("@keyword.operator", { fg = orange, bold = true, italic = true })
-hi("@keyword.import", { fg = offwhite }) -- storage.modifier.import → c9d1d9
+hi("@keyword.import", { fg = orange, bold = true, italic = true })
 hi("@keyword.type", { fg = orange, bold = true, italic = true })
 hi("@keyword.modifier", { fg = orange, bold = true, italic = true })
 hi("@keyword.repeat", { fg = orange, bold = true, italic = true })
@@ -297,6 +298,7 @@ hi("@tag.delimiter", { fg = fg1 })
 
 -- ── LSP Semantic Tokens ────────────────────────────────────────────────────
 hi("@lsp.type.class", { fg = graypurple })
+hi("@lsp.typemod.variable.defaultLibrary.typescript", { fg = graypurple, italic = false })
 hi("@lsp.type.comment", { fg = "#8b949e", italic = true })
 hi("@lsp.type.decorator", { fg = graypurple })
 hi("@lsp.type.enum", { fg = graypurple })
@@ -307,10 +309,11 @@ hi("@lsp.type.keyword", { fg = orange, bold = true, italic = true })
 hi("@lsp.type.macro", { fg = orange, bold = true, italic = true })
 hi("@lsp.type.method", { fg = purple })
 hi("@lsp.type.modifier", { fg = orange, bold = true, italic = true })
+hi("@lsp.type.controlKeyword.razor", { fg = orange, bold = true, italic = true })
 hi("@lsp.type.namespace", { fg = offwhite })
 hi("@lsp.type.number", { fg = yellow })
-hi("@lsp.type.operator", { fg = fg0 })
-hi("@lsp.type.parameter", { fg = offwhite })
+hi("@lsp.type.operator", { fg = altorange, italic = true })
+hi("@lsp.type.parameter", { fg = yellow })
 hi("@lsp.type.property", { fg = blue })
 hi("@lsp.type.regexp", { fg = babygreen })
 hi("@lsp.type.string", { fg = babygreen })
@@ -374,6 +377,26 @@ hi("MiniTablineHidden", { fg = fg1, bg = bg0 })
 hi("MiniTablineModifiedCurrent", { fg = "#e5ba7d", bg = bg1, bold = true })
 hi("MiniTablineModifiedVisible", { fg = "#e5ba7d", bg = bg0 })
 hi("MiniTablineModifiedHidden", { fg = fg1, bg = bg0 })
+
+local miniAzure  = "#79c0ff"
+local miniBlue   = "#377EF7"
+local miniCyan   = "#63d6c1"
+local miniGreen  = "#7ee787"
+local miniGrey   = "#d8e2ed"
+local miniOrange = "#ffa657"
+local miniPurple = "#d2a8ff"
+local miniRed    = "#ff7b72"
+local miniYellow = "#e5ba7d"
+
+hi("MiniIconsAzure", { fg = miniAzure })
+hi("MiniIconsBlue", { fg = miniBlue })
+hi("MiniIconsCyan", { fg = miniCyan })
+hi("MiniIconsGreen", { fg = miniGreen })
+hi("MiniIconsGrey", { fg = miniGrey })
+hi("MiniIconsOrange", { fg = miniOrange })
+hi("MiniIconsPurple", { fg = miniPurple })
+hi("MiniIconsRed", { fg = miniRed })
+hi("MiniIconsYellow", { fg = miniYellow })
 
 hi("MiniCursorword", { underline = true })
 hi("MiniCursorwordCurrent", { underline = true })

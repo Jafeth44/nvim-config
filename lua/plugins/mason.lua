@@ -60,7 +60,11 @@ vim.lsp.config("lua_ls", {
 })
 
 -- HTML
-vim.lsp.config("html", { on_attach = on_attach })
+vim.lsp.config("html", {
+  on_attach = function(client)
+    client.server_capabilities.codeLensProvider = nil
+  end,
+})
 
 -- CSS
 vim.lsp.config("cssls", { on_attach = on_attach })

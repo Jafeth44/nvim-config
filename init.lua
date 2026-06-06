@@ -83,3 +83,12 @@ require("config.keymaps")
 require("config.options")
 require("config.diagnostics")
 require("plugins")
+
+
+-- force light
+vim.o.background = "light"
+vim.cmd.colorscheme("kami")
+
+-- force dark (default)
+vim.o.background = "dark"
+vim.cmd.colorscheme("kami")

@@ -39,6 +39,3 @@ require("tokyonight").setup({
     -- hl['@operator']                          = { fg = subtle }
   end,
 })
-
--- vim.cmd("colorscheme tokyonight")
-vim.cmd.colorscheme("vscode2026")

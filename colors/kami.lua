@@ -445,7 +445,7 @@ else
   local bg1        = "#ffffff" -- editor background
   local bg2        = "#f0efee" -- popups / widgets / suggest
   local bg3        = "#e8e7e6" -- hover / line highlight
-  local bg_sel     = "#e8f3fc" -- selection (cool blue tint, matches accent hue)
+  local bg_sel     = "#c1d1e0" -- selection (cool blue tint, matches accent hue)
 
   -- Foregrounds: cool-dark stack
   local fg0        = "#1a1a1a" -- primary text

@@ -108,9 +108,12 @@ require("mini.icons").setup({
     ["config"] = { glyph = "󱁿", hl = "MiniIconsYellow" }
   }
 })
-require("mini.indentscope").setup({
-  symbol = "│",
-})
+if not vim.g.vscode then
+  -- plugins que no quieres que corran en la integración con VS Code
+  require("mini.indentscope").setup({
+    symbol = "│",
+  })
+end
 vim.api.nvim_set_hl(0, "MiniIndentscopeSymbolOff", { link = "MiniIndentscopeSymbol" })
 require("mini.splitjoin").setup()
 require("mini.trailspace").setup()

@@ -64,8 +64,12 @@ vim.api.nvim_create_autocmd("BufEnter", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "razor", "cs" },
-  callback = function()
-    vim.treesitter.start()
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    local lang = vim.treesitter.language.get_lang(ft) or ft
+    local ok = pcall(vim.treesitter.language.add, lang)
+    if ok then
+      pcall(vim.treesitter.start, args.buf, lang)
+    end
   end,
 })

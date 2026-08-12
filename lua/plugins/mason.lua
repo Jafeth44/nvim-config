@@ -25,27 +25,17 @@ require("mason-lspconfig").setup({
     "html",
     "cssls",
     "jdtls",
+    "texlab"
   },
   automatic_installation = true,
 })
 
+-- General LSP keymaps live in the LspAttach autocmd in config/keymaps.lua;
+-- this on_attach only handles per-client tweaks.
 local on_attach = function(client, buffer)
   if client.name == "jdtls" then
     client.server_capabilities.documentHighlightProvider = false
   end
-
-  local map = vim.keymap.set
-  map("n", "gd", vim.lsp.buf.definition, { buffer = buffer, desc = "Go to Definition" })
-  map("n", "gr", vim.lsp.buf.references, { buffer = buffer, desc = "References" })
-  map("n", "gI", vim.lsp.buf.implementation, { buffer = buffer, desc = "Go to Implementation" })
-  map("n", "gy", vim.lsp.buf.type_definition, { buffer = buffer, desc = "Go to Type Definition" })
-  map("n", "K", vim.lsp.buf.hover, { buffer = buffer, desc = "Hover" })
-  map("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = buffer, desc = "Code Action" })
-  map("n", "<leader>cr", vim.lsp.buf.rename, { buffer = buffer, desc = "Rename" })
-  map("n", "<leader>cf", vim.lsp.buf.format, { buffer = buffer, desc = "Format" })
-  map("n", "]d", vim.diagnostic.goto_next, { buffer = buffer, desc = "Next Diagnostic" })
-  map("n", "[d", vim.diagnostic.goto_prev, { buffer = buffer, desc = "Prev Diagnostic" })
-  map("n", "<leader>cd", vim.diagnostic.open_float, { buffer = buffer, desc = "Line Diagnostics" })
 end
 
 -- Lua
@@ -104,6 +94,7 @@ vim.lsp.enable({
   "jdtls",
   "dartls",
   "sourcekit",
+  "texlab",
 })
 
 vim.lsp.config("vtsls", {
@@ -137,4 +128,42 @@ vim.api.nvim_create_autocmd("LspAttach", {
       desc = "LSP code action",
     })
   end,
+})
+
+-- LaTeX
+vim.lsp.config("texlab", {
+  on_attach = on_attach,
+  settings = {
+    texlab = {
+      build = {
+        executable = "latexmk",
+        args = { "-lualatex", "-interaction=nonstopmode", "-synctex=1", "-shell-escape", "%f" },
+        onSave = false, -- VimTeX's -pvc already handles continuous compilation
+        forwardSearchAfter = false,
+      },
+      forwardSearch = {
+        executable = "displayline", -- ships with Skim
+        args = { "%l", "%p", "%f" },
+      },
+      chktex = {
+        onOpenAndSave = true,
+        onEdit = false,
+      },
+      diagnosticsDelay = 300,
+      latexFormatter = "latexindent",
+      bibtexFormatter = "texlab",
+    },
+  },
+})
+
+vim.lsp.config("ltex", {
+  on_attach = on_attach,
+  cmd_env = {
+    JAVA_TOOL_OPTIONS = "-Djdk.xml.totalEntitySizeLimit=0",
+  },
+  settings = {
+    ltex = {
+      language = "es",
+    },
+  },
 })

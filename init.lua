@@ -1,94 +1,36 @@
 vim.g.mapleader = " "      -- space for leader
 vim.g.maplocalleader = " " -- space for localleader
 vim.opt.runtimepath:append(vim.fn.expand("~/.local/share/nvim/ts-install"))
--- ========================================
--- OPTIONS
--- ========================================
-vim.opt.termguicolors = true
-vim.opt.number = true                             -- line number
-vim.opt.relativenumber = true                     -- relative line numbers
-vim.opt.cursorline = true                         -- highlight current line
-vim.opt.wrap = false                              -- do not wrap lines by default
-vim.opt.scrolloff = 10                            -- keep 10 lines above/below cursor
-vim.opt.sidescrolloff = 10                        -- keep 10 lines to left/right of cursor
 
-vim.opt.tabstop = 2                               -- tabwidth
-vim.opt.shiftwidth = 2                            -- indent width
-vim.opt.softtabstop = 2                           -- soft tab stop not tabs on tab/backspace
-vim.opt.expandtab = true                          -- use spaces instead of tabs
-vim.opt.smartindent = true                        -- smart auto-indent
-vim.opt.autoindent = true                         -- copy indent from current line
+-- vimtex global config
+vim.g.vimtex_view_method = "skim"
+vim.g.vimtex_view_skim_sync = 1     -- sync cursor position on view
+vim.g.vimtex_view_skim_activate = 1 -- focus Skim on view
 
-vim.opt.ignorecase = true                         -- case insensitive search
-vim.opt.smartcase = true                          -- case sensitive if uppercase in string
-vim.opt.hlsearch = true                           -- highlight search matches
-vim.opt.incsearch = true                          -- show matches as you type
+vim.g.vimtex_compiler_method = "latexmk"
+vim.g.vimtex_compiler_latexmk = {
+  build_dir = "build", -- keep aux/log/pdf clutter out of your project root
+  continuous = 1,
+  options = {
+    "-interaction=nonstopmode",
+    "-synctex=1",
+    "-shell-escape",
+  },
+}
 
-vim.opt.signcolumn = "yes"                        -- always show a sign column
-vim.opt.showmatch = true                          -- highlights matching brackets
-vim.opt.cmdheight = 1                             -- single line command line
-vim.opt.completeopt = "menuone,noinsert,noselect" -- completion options
-vim.opt.showmode = false                          -- do not show the mode, instead have it in statusline
-vim.opt.pumheight = 10                            -- popup menu height
-vim.opt.pumblend = 10                             -- popup menu transparency
-vim.opt.winblend = 0                              -- floating window transparency
-vim.opt.conceallevel = 0                          -- do not hide markup
-vim.opt.concealcursor = ""                        -- do not hide cursorline in markup
-vim.opt.synmaxcol = 300                           -- syntax highlighting limit
-vim.opt.fillchars = { eob = " " }                 -- hide "~" on empty lines
+vim.g.vimtex_quickfix_mode = 0          -- don't steal focus on warnings/errors
+vim.g.vimtex_quickfix_open_on_warning = 0
+vim.g.vimtex_syntax_conceal_disable = 0 -- keep conceal for math symbols
+vim.g.vimtex_syntax_enabled = 0         -- Treesitter handles highlighting; silences VimTeX's startup notice
 
-local undodir = vim.fn.expand("~/.vim/undodir")
-if
-    vim.fn.isdirectory(undodir) == 0 -- create undodir if nonexistent
-then
-  vim.fn.mkdir(undodir, "p")
-end
-
-vim.opt.backup = false                  -- do not create a backup file
-vim.opt.writebackup = false             -- do not write to a backup file
-vim.opt.swapfile = false                -- do not create a swapfile
-vim.opt.undofile = true                 -- do create an undo file
-vim.opt.undodir = undodir               -- set the undo directory
-vim.opt.updatetime = 300                -- faster completion
-vim.opt.timeoutlen = 500                -- timeout duration
-vim.opt.ttimeoutlen = 0                 -- key code timeout
-vim.opt.autoread = true                 -- auto-reload changes if outside of neovim
-vim.opt.autowrite = false               -- do not auto-save
-
-vim.opt.hidden = true                   -- allow hidden buffers
-vim.opt.errorbells = false              -- no error sounds
-vim.opt.backspace = "indent,eol,start"  -- better backspace behaviour
-vim.opt.autochdir = false               -- do not autochange directories
-vim.opt.iskeyword:append("-")           -- include - in words
-vim.opt.path:append("**")               -- include subdirs in search
-vim.opt.selection = "inclusive"         -- include last char in selection
-vim.opt.mouse = "a"                     -- enable mouse support
-vim.opt.clipboard:append("unnamedplus") -- use system clipboard
-vim.opt.modifiable = true               -- allow buffer modifications
-vim.opt.encoding = "utf-8"              -- set encoding
-
-vim.opt.splitbelow = true               -- horizontal splits go below
-vim.opt.splitright = true               -- vertical splits go right
-
-vim.opt.wildmenu = true                 -- tab completion
-vim.opt.wildmode =
-"longest:full,full"                     -- complete longest common match, full completion list, cycle through with Tab
-vim.opt.diffopt:append("linematch:60")  -- improve diff display
-vim.opt.redrawtime = 10000              -- increase neovim redraw tolerance
-vim.opt.maxmempattern = 20000           -- increase max memory
-vim.opt.laststatus = 3
+-- Prevent VimTeX from clobbering your own folding setup (mini.nvim / treesitter)
+vim.g.vimtex_fold_enabled = 0
 
 -- Load extra configurations and plugins
-require("config.keymaps")
 require("config.options")
+require("config.autocmds")
+require("config.keymaps")
 require("config.diagnostics")
 require("plugins")
 
-
--- force light
-vim.o.background = "light"
-vim.cmd.colorscheme("kami")
-
--- force dark (default)
-vim.o.background = "dark"
 vim.cmd.colorscheme("kami")

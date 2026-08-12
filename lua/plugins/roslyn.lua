@@ -1,3 +1,5 @@
+vim.pack.add({ "https://github.com/seblj/roslyn.nvim" })
+
 require("roslyn").setup({
   filewatching = "auto",
   extensions = {

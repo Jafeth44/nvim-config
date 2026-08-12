@@ -17,13 +17,5 @@ require("ts-install").setup({
   auto_install = true,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = {
-    "lua", "vim", "javascript", "typescript", "tsx",
-    "html", "css", "json", "yaml", "toml", "markdown",
-    "bash", "swift", "dart", "java",
-  },
-  callback = function(args)
-    pcall(vim.treesitter.start, args.buf)
-  end,
-})
+-- Highlighting is started generically for any filetype with an installed
+-- parser by the FileType autocmd in config/diagnostics.lua.

@@ -1,8 +1,6 @@
 -- ============================================================================
 -- KEYMAPS
 -- ============================================================================
-vim.g.mapleader = " "      -- space for leader
-vim.g.maplocalleader = " " -- space for localleader
 
 -- better movement in wrapped text
 vim.keymap.set("n", "j", function()
@@ -160,18 +158,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
     map("n", "gr", vim.lsp.buf.references, "References")
     map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
+    map("n", "gI", vim.lsp.buf.implementation, "Go to implementation")
     map("n", "gy", vim.lsp.buf.type_definition, "Go to type definition")
 
     -- Hover / signature
     map("n", "K", vim.lsp.buf.hover, "Hover docs")
     map("n", "gK", vim.lsp.buf.signature_help, "Signature help")
 
-    -- Format
-    map("n", "<leader>cf", function()
-      vim.lsp.buf.format({ async = true })
-    end, "Format file")
-    map("v", "<leader>cf", function()
-      vim.lsp.buf.format({ async = true })
-    end, "Format range")
+    -- Format: <leader>cf is bound globally in plugins/conform.lua, which
+    -- routes through conform's per-filetype formatters with LSP fallback.
   end,
 })

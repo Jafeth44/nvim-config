@@ -38,16 +38,6 @@ require("which-key").add({
   { "<leader>u", group = "ui/toggle" },
   { "<leader>w", group = "windows" },
   { "<leader>x", group = "diagnostics/quickfix" },
-})
-
-require("which-key").add({
-  { "<leader>c", group = "code" },
-  { "<leader>b", group = "buffer" },
-  { "<leader>g", group = "git" },
-  { "<leader>q", group = "quit/session" },
-  { "<leader>u", group = "ui/toggle" },
-  { "<leader>w", group = "windows" },
-  { "<leader>x", group = "diagnostics/quickfix" },
 
   { "|",         group = "split" },
 

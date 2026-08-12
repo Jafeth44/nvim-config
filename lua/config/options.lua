@@ -1,75 +1,72 @@
-if vim.env.VSCODE then
-  vim.g.vscode = true
+vim.opt.termguicolors = true
+vim.opt.number = true                             -- line number
+vim.opt.relativenumber = true                     -- relative line numbers
+vim.opt.cursorline = true                         -- highlight current line
+vim.opt.wrap = false                              -- do not wrap lines by default
+vim.opt.scrolloff = 10                            -- keep 10 lines above/below cursor
+vim.opt.sidescrolloff = 10                        -- keep 10 lines to left/right of cursor
+
+vim.opt.tabstop = 2                               -- tabwidth
+vim.opt.shiftwidth = 2                            -- indent width
+vim.opt.softtabstop = 2                           -- soft tab stop not tabs on tab/backspace
+vim.opt.expandtab = true                          -- use spaces instead of tabs
+vim.opt.smartindent = true                        -- smart auto-indent
+vim.opt.autoindent = true                         -- copy indent from current line
+
+vim.opt.ignorecase = true                         -- case insensitive search
+vim.opt.smartcase = true                          -- case sensitive if uppercase in string
+vim.opt.hlsearch = true                           -- highlight search matches
+vim.opt.incsearch = true                          -- show matches as you type
+
+vim.opt.signcolumn = "yes"                        -- always show a sign column
+vim.opt.showmatch = true                          -- highlights matching brackets
+vim.opt.cmdheight = 1                             -- single line command line
+vim.opt.completeopt = "menuone,noinsert,noselect" -- completion options
+vim.opt.showmode = false                          -- do not show the mode, instead have it in statusline
+vim.opt.pumheight = 10                            -- popup menu height
+vim.opt.pumblend = 10                             -- popup menu transparency
+vim.opt.winblend = 0                              -- floating window transparency
+vim.opt.conceallevel = 0                          -- do not hide markup
+vim.opt.concealcursor = ""                        -- do not hide cursorline in markup
+vim.opt.synmaxcol = 300                           -- syntax highlighting limit
+vim.opt.fillchars = { eob = " " }                 -- hide "~" on empty lines
+
+local undodir = vim.fn.expand("~/.vim/undodir")
+if
+    vim.fn.isdirectory(undodir) == 0 -- create undodir if nonexistent
+then
+  vim.fn.mkdir(undodir, "p")
 end
 
--- lenguajes de 2 espacios
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = {
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "html",
-    "css",
-    "json",
-    "yaml",
-    "lua",
-    "dart",
-  },
-  callback = function()
-    vim.opt_local.tabstop = 2
-    vim.opt_local.shiftwidth = 2
-    vim.opt_local.expandtab = true
-  end,
-})
+vim.opt.backup = false                  -- do not create a backup file
+vim.opt.writebackup = false             -- do not write to a backup file
+vim.opt.swapfile = false                -- do not create a swapfile
+vim.opt.undofile = true                 -- do create an undo file
+vim.opt.undodir = undodir               -- set the undo directory
+vim.opt.updatetime = 300                -- faster completion
+vim.opt.timeoutlen = 500                -- timeout duration
+vim.opt.ttimeoutlen = 0                 -- key code timeout
+vim.opt.autoread = true                 -- auto-reload changes if outside of neovim
+vim.opt.autowrite = false               -- do not auto-save
 
--- lenguajes de 4 espacios
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = {
-    "java",
-    "c",
-    "cs",
-    "cpp",
-    "csharp",
-    "python",
-    "go",
-    "rust",
-    "swift",
-  },
-  callback = function()
-    vim.opt_local.tabstop = 4
-    vim.opt_local.shiftwidth = 4
-    vim.opt_local.expandtab = true
-  end,
-})
+vim.opt.hidden = true                   -- allow hidden buffers
+vim.opt.errorbells = false              -- no error sounds
+vim.opt.backspace = "indent,eol,start"  -- better backspace behaviour
+vim.opt.autochdir = false               -- do not autochange directories
+vim.opt.iskeyword:append("-")           -- include - in words
+vim.opt.path:append("**")               -- include subdirs in search
+vim.opt.selection = "inclusive"         -- include last char in selection
+vim.opt.mouse = "a"                     -- enable mouse support
+vim.opt.clipboard:append("unnamedplus") -- use system clipboard
+vim.opt.modifiable = true               -- allow buffer modifications
 
--- highlight a la hora de hacer yank
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.highlight.on_yank({ higroup = "YankFlash", timeout = 200 })
-  end,
-})
+vim.opt.splitbelow = true               -- horizontal splits go below
+vim.opt.splitright = true               -- vertical splits go right
 
-vim.api.nvim_create_autocmd("BufEnter", {
-  callback = function()
-    local buffers = vim.fn.getbufinfo({ buflisted = 1 })
-
-    if #buffers == 1 then
-      local ft = vim.bo[buffers[1].bufnr].filetype
-      if ft == "snacks_explorer" then
-        vim.cmd("qa")
-      end
-    end
-  end,
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-  callback = function(args)
-    local ft = vim.bo[args.buf].filetype
-    local lang = vim.treesitter.language.get_lang(ft) or ft
-    local ok = pcall(vim.treesitter.language.add, lang)
-    if ok then
-      pcall(vim.treesitter.start, args.buf, lang)
-    end
-  end,
-})
+vim.opt.wildmenu = true                 -- tab completion
+vim.opt.wildmode =
+"longest:full,full"                     -- complete longest common match, full completion list, cycle through with Tab
+vim.opt.diffopt:append("linematch:60")  -- improve diff display
+vim.opt.redrawtime = 10000              -- increase neovim redraw tolerance
+vim.opt.maxmempattern = 20000           -- increase max memory
+vim.opt.laststatus = 3

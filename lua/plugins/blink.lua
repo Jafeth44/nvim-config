@@ -36,6 +36,11 @@ require("blink.cmp").setup({
   },
   sources = {
     default = { "lsp", "path", "snippets", "buffer" },
+    per_filetype = {
+      tex = { "lsp", "path", "snippets", "buffer", "bibtex" },
+      bib = { "lsp", "path", "snippets", "buffer", "bibtex" },
+      plaintex = { "lsp", "path", "snippets", "buffer", "bibtex" },
+    },
     providers = {
       lsp = {
         async = true,
@@ -48,6 +53,14 @@ require("blink.cmp").setup({
           },
         },
       },
+      bibtex = {
+        name = "bibtex",
+        module = "blink-cmp-bibtex",
+        opts = {
+          files = { vim.fn.expand("~/Documents/_refs/references.bib") },
+          search_keys = { "author", "year", "title" },
+        }
+      }
     },
   },
   signature = {

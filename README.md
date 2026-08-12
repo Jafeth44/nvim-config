@@ -1,49 +1,60 @@
-# 🌙 Neovim Configuration
+# Neovim Configuration
 
 A modern, minimal Neovim 0.12+ configuration built from scratch using the native `vim.pack` package manager — no lazy.nvim, no distros, just Lua and the right plugins.
 
-## ✨ Features
+## Features
 
 - **Native package management** via `vim.pack` (Neovim 0.12 built-in)
 - **Native LSP** via `nvim-lspconfig` + `mason.nvim` — no third-party LSP plugins
 - **Native Treesitter** highlighting via `vim.treesitter` + `ts-install.nvim`
 - **Snacks.nvim** as the backbone for explorer, picker, terminal, notifications, and more
-- **Tokyo Night** colorscheme
-- **Blink.cmp** for fast, fuzzy completion with LSP, snippets, and buffer sources
-- **Conform.nvim** for auto-formatting on save
+- **kami** colorscheme with automatic light/dark switching (`auto-dark-mode.nvim`); `vscode2026` is also available
+- **Blink.cmp** for fast, fuzzy completion with LSP, path, snippet, and buffer sources — plus bibtex entries when editing LaTeX
+- **Conform.nvim** for per-filetype formatting on save
 - **Mini.icons** for file icons with Material Icon Theme-inspired colors
+- **LaTeX support** via `vimtex` + `texlab`/`ltex` LSPs, continuous compilation, and Skim-based forward/inverse search
+- **C# support** via `roslyn.nvim` (the Roslyn language server)
 
 ---
 
-## 📦 Plugin List
+## Plugin List
 
 | Plugin | Purpose |
 |--------|---------|
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | Explorer, picker, terminal, notifier, indent guides, scroll, statuscolumn, words |
-| [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Icons, pairs, AI textobjects, comments, surround, move, bufremove, splitjoin, trailspace, cursorword |
+| [mini.nvim](https://github.com/echasnovski/mini.nvim) | Icons, pairs, AI textobjects, comments, surround, move, bufremove, splitjoin, trailspace, cursorword, indentscope |
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP client configuration |
 | [mason.nvim](https://github.com/williamboman/mason.nvim) | LSP server installer |
 | [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridge between mason and lspconfig |
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine |
+| [blink-cmp-bibtex](https://github.com/krissen/blink-cmp-bibtex) | Bibtex entry completion for LaTeX buffers |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Treesitter queries |
 | [ts-install.nvim](https://github.com/lewis6991/ts-install.nvim) | Treesitter parser installer |
-| [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Colorscheme |
+| [auto-dark-mode.nvim](https://github.com/f-person/auto-dark-mode.nvim) | Switches `background`/colorscheme with the system theme |
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Statusline with buffer tabs |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Keybinding hints |
 | [noice.nvim](https://github.com/folke/noice.nvim) | UI replacement for cmdline and notifications |
 | [flash.nvim](https://github.com/folke/flash.nvim) | Fast navigation with labels |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git decorations in the gutter |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git decorations in the gutter, hunk staging, blame |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Code formatting |
-| [trouble.nvim](https://github.com/folke/trouble.nvim) | Diagnostics list |
-| [nvim-colorizer.lua](https://github.com/NvChad/nvim-colorizer.lua) | Color code highlighting |
+| [trouble.nvim](https://github.com/folke/trouble.nvim) | Diagnostics / symbols / LSP list |
+| [nvim-colorizer.lua](https://github.com/catgoose/nvim-colorizer.lua) | Color code highlighting |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons (used by other plugins) |
-| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Lua utilities |
+| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Lua utilities (dependency) |
+| [nui.nvim](https://github.com/MunifTanjim/nui.nvim) | UI component library (noice dependency) |
+| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection for blink.cmp |
+| [roslyn.nvim](https://github.com/seblj/roslyn.nvim) | Roslyn LSP client for C# |
+| [symbol-usage.nvim](https://github.com/Wansmer/symbol-usage.nvim) | Inline reference-count virtual text above symbols |
+| [nvim-ufo](https://github.com/kevinhwang91/nvim-ufo) + [promise-async](https://github.com/kevinhwang91/promise-async) | Treesitter/indent-based folding |
+| [smart-paste.nvim](https://github.com/nemanjamalesija/smart-paste.nvim) | Context-aware paste indentation |
+| [rainbow-delimiters.nvim](https://github.com/hiphish/rainbow-delimiters.nvim) | Rainbow-colored matching delimiters |
+| [vimtex](https://github.com/lervag/vimtex) | LaTeX compilation, viewing, motions, text objects |
 
 ---
 
-## 🔧 LSP Support
+## LSP Support
 
-Managed via Mason with automatic installation. Configured using Neovim 0.12's native `vim.lsp.config` / `vim.lsp.enable` API.
+Managed via Mason with automatic installation where possible. Configured using Neovim 0.12's native `vim.lsp.config` / `vim.lsp.enable` API.
 
 | Language | Server |
 |----------|--------|
@@ -51,14 +62,15 @@ Managed via Mason with automatic installation. Configured using Neovim 0.12's na
 | TypeScript / JavaScript | `vtsls` |
 | HTML | `html` |
 | CSS | `cssls` |
-| C# | `omnisharp` |
-| Java | `jdtls` |
-| Dart / Flutter | `dartls` (Flutter SDK) |
-| Swift | `sourcekit` (Xcode) |
+| C# | `roslyn` (via `roslyn.nvim`) |
+| Java | `jdtls` (with Lombok agent) |
+| Dart / Flutter | `dartls` (Flutter SDK, not managed by Mason) |
+| Swift | `sourcekit` (Xcode, not managed by Mason) |
+| LaTeX | `texlab` (build/diagnostics/format) + `ltex` (grammar, Spanish) |
 
 ---
 
-## ⌨️ Key Mappings
+## Key Mappings
 
 `<leader>` is set to `<Space>`.
 
@@ -66,7 +78,7 @@ Managed via Mason with automatic installation. Configured using Neovim 0.12's na
 
 | Key | Action |
 |-----|--------|
-| `<leader>e` | Toggle file explorer (left) |
+| `<leader>e` / `<leader>E` | Toggle file explorer (left) |
 | `<C-/>` | Toggle terminal (bottom) |
 
 ### Picker (Snacks)
@@ -81,41 +93,63 @@ Managed via Mason with automatic installation. Configured using Neovim 0.12's na
 
 | Key | Action |
 |-----|--------|
-| `<S-h>` | Previous buffer |
-| `<S-l>` | Next buffer |
+| `<S-h>` / `<S-l>` | Previous / next buffer |
 | `<leader>bd` | Delete buffer |
 
-### Git
+### Git (gitsigns)
 
 | Key | Action |
 |-----|--------|
-| `<leader>gg` | Open Lazygit |
+| `]h` / `[h` | Next / prev hunk |
+| `<leader>gs` / `<leader>gr` | Stage / reset hunk |
+| `<leader>gS` / `<leader>gR` | Stage / reset buffer |
+| `<leader>gp` | Preview hunk |
+| `<leader>gb` | Blame line |
+| `<leader>gd` | Diff this |
 | `<leader>gB` | Git browse (open in browser) |
+| `ih` (o/x) | Hunk text object |
 
 ### LSP
 
 | Key | Action |
 |-----|--------|
-| `gd` | Go to definition |
-| `gD` | Go to declaration |
+| `gd` / `gD` | Go to definition / declaration |
 | `gr` | References |
-| `gi` | Go to implementation |
+| `gi` / `gI` | Go to implementation |
 | `gy` | Go to type definition |
 | `K` | Hover docs |
 | `gK` | Signature help |
 | `<leader>ca` | Code action |
 | `<leader>cr` | Rename symbol |
-| `<leader>cf` | Format file / range |
+| `<leader>cf` | Format file / range (via conform, with LSP fallback) |
 | `<leader>cd` | Line diagnostics |
 | `[d` / `]d` | Prev / next diagnostic |
+
+### Diagnostics / Trouble
+
+| Key | Action |
+|-----|--------|
+| `<leader>xx` / `<leader>xX` | Diagnostics (workspace / buffer) |
+| `<leader>xs` | Symbols |
+| `<leader>xl` | LSP definitions/references list |
+| `<leader>xL` / `<leader>xq` | Location list / quickfix list |
+
+### Editing
+
+| Key | Action |
+|-----|--------|
+| `s` / `S` | Flash jump / Flash treesitter jump |
+| `gsa` / `gsd` / `gsr` | Surround add / delete / replace (mini.surround) |
+| `<A-j>` / `<A-k>` | Move line down / up (mini.move) |
+| `zR` / `zM` | Open / close all folds |
+| `zp` | Peek folded lines under cursor |
 
 ### Windows
 
 | Key | Action |
 |-----|--------|
 | `<C-h/j/k/l>` | Navigate windows (normal + terminal) |
-| `<leader>ws` | Split below |
-| `<leader>wv` | Split right |
+| `<leader>ws` / `<leader>wv` | Split below / right |
 | `<leader>wd` | Close window |
 | `<leader>wo` | Close other windows |
 | `<leader>w=` | Equalize windows |
@@ -132,59 +166,85 @@ Managed via Mason with automatic installation. Configured using Neovim 0.12's na
 
 | Key | Action |
 |-----|--------|
-| `jk` | Escape from insert mode |
+| `jk` / `JK` | Escape from insert/visual mode |
 | `<leader>qq` | Quit all |
 | `[[` / `]]` | Prev / next word reference |
 
+### LaTeX (`.tex` buffers only)
+
+| Key | Action |
+|-----|--------|
+| `<leader>ll` / `<leader>lk` | Compile (continuous) / stop compilation |
+| `<leader>lv` | View / forward-search PDF (Skim) |
+| `<leader>le` | Show errors (quickfix) |
+| `<leader>lc` / `<leader>lC` | Clean aux files (/ full) |
+| `<leader>lt` | Open table of contents |
+| `<leader>li` | Project info |
+| `ic` / `ac`, `ie` / `ae` | Inner/a command, inner/a environment text objects |
+| `[[` / `]]` | Prev / next section (overrides the global word-reference mapping in tex buffers) |
+
 ---
 
-## 🎨 Appearance
+## Appearance
 
-- **Theme:** Tokyo Night
-- **Statusline:** Lualine with buffer tabs, diagnostics, git branch/diff, and clock
-- **Icons:** mini.icons with Material Icon Theme-inspired directory colors
-- **Indent guides:** Snacks indent
+- **Theme:** kami, switching between light/dark automatically via `auto-dark-mode.nvim`; `vscode2026` also ships as an alternative colorscheme
+- **Statusline:** Lualine with buffer tabs, diagnostics, git branch/diff
+- **Icons:** mini.icons with Material Icon Theme-inspired colors
+- **Indent guides:** Snacks indent, with mini.indentscope for current-scope highlighting
 - **Diagnostics:** Virtual text inline with Nerd Font signs
 
 ---
 
-## 📁 Directory Structure
+## Directory Structure
 
 ```
 ~/.config/nvim/
-├── init.lua              # Options, globals, entry point
+├── init.lua                  # Leader keys, VimTeX globals, entry point
 ├── lua/
 │   ├── config/
-│   │   ├── keymaps.lua   # All keybindings
-│   │   ├── options.lua   # Extra options
-│   │   └── diagnostics.lua # Diagnostic config
+│   │   ├── options.lua       # vim.opt settings
+│   │   ├── autocmds.lua      # Filetype indent rules, yank highlight, Treesitter autostart
+│   │   ├── keymaps.lua       # General keybindings + LspAttach keymaps
+│   │   └── diagnostics.lua   # vim.diagnostic config
 │   └── plugins/
-│       ├── init.lua      # Plugin load order
-│       ├── snacks.lua    # Snacks + LSP config
-│       ├── icons.lua     # mini.icons setup
+│       ├── init.lua          # Plugin load order
+│       ├── mini.lua
+│       ├── icons.lua
+│       ├── snacks.lua
 │       ├── treesitter.lua
-│       ├── tokyonight.lua
 │       ├── lualine.lua
-│       ├── blink.lua
-│       ├── conform.lua
+│       ├── whichkey.lua
 │       ├── noice.lua
 │       ├── flash.lua
 │       ├── gitsigns.lua
-│       ├── mason.lua
+│       ├── blink.lua
+│       ├── mason.lua         # LSP server configs
+│       ├── conform.lua
 │       ├── trouble.lua
-│       ├── whichkey.lua
-│       ├── mini.lua
 │       ├── colorizer.lua
 │       ├── snippets.lua
-│       └── plenary.lua
-├── parser/               # Compiled treesitter parsers
-├── queries/              # Treesitter queries (from nvim-treesitter)
-└── nvim-pack-lock.json   # Plugin lockfile (committed)
+│       ├── plenary.lua
+│       ├── roslyn.lua
+│       ├── symbol-usage.lua
+│       ├── ufo.lua
+│       ├── smart-paste.lua
+│       ├── rainbow.lua
+│       ├── autodark.lua
+│       ├── tex.lua           # vimtex
+│       └── bibtex.lua        # blink-cmp-bibtex
+├── ftplugin/
+│   └── tex.lua                # LaTeX-only settings and keymaps
+├── colors/
+│   ├── kami.lua
+│   └── vscode2026.lua
+└── nvim-pack-lock.json        # Plugin lockfile (committed)
 ```
+
+Treesitter parsers are installed by `ts-install.nvim` outside the repo (under `~/.local/share/nvim/ts-install`), not checked into this config.
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Requirements
 
@@ -194,7 +254,15 @@ Managed via Mason with automatic installation. Configured using Neovim 0.12's na
 - `tree-sitter` CLI: `npm install -g tree-sitter-cli`
 - `ripgrep`: `brew install ripgrep`
 - `fd`: `brew install fd`
-- `lazygit`: `brew install lazygit`
+
+Optional, for LaTeX support:
+
+- A LaTeX distribution providing `latexmk` (e.g. MacTeX)
+- [Skim](https://skim-app.sourceforge.io/) for PDF viewing and forward/inverse search on macOS
+
+Optional, for C# support:
+
+- .NET SDK (for the Roslyn language server)
 
 ### Setup
 
@@ -211,9 +279,9 @@ On first launch, `vim.pack` will install all plugins automatically. Then install
 
 ---
 
-## 📝 Notes
+## Notes
 
 - Plugin versions are locked via `nvim-pack-lock.json` for reproducibility
-- Treesitter parsers are pre-compiled and stored in `~/.config/nvim/parser/`
 - Snacks explorer is used instead of neo-tree/nvim-tree, with mini.icons for file icons
 - Swift and Dart LSPs are not managed by Mason — they come with Xcode and the Flutter SDK respectively
+- `blink-cmp-bibtex` reads references from `~/Documents/_refs/references.bib`; update the path in `lua/plugins/blink.lua` if yours lives elsewhere

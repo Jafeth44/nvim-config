@@ -8,12 +8,14 @@ A modern, minimal Neovim 0.12+ configuration built from scratch using the native
 - **Native LSP** via `nvim-lspconfig` + `mason.nvim` — no third-party LSP plugins
 - **Native Treesitter** highlighting via `vim.treesitter` + `ts-install.nvim`
 - **Snacks.nvim** as the backbone for explorer, picker, terminal, notifications, and more
-- **kami** colorscheme with automatic light/dark switching (`auto-dark-mode.nvim`); `vscode2026` is also available
+- **kami** colorscheme with automatic light/dark switching (`auto-dark-mode.nvim`)
 - **Blink.cmp** for fast, fuzzy completion with LSP, path, snippet, and buffer sources — plus bibtex entries when editing LaTeX
 - **Conform.nvim** for per-filetype formatting on save
 - **Mini.icons** for file icons with Material Icon Theme-inspired colors
 - **LaTeX support** via `vimtex` + `texlab`/`ltex` LSPs, continuous compilation, and Skim-based forward/inverse search
 - **C# support** via `roslyn.nvim` (the Roslyn language server)
+- **Claude Code integration** via `claudecode.nvim` for toggling, sending selections/files, and reviewing diffs from inside Neovim
+- **Database UI** via `vim-dadbod` + `vim-dadbod-ui` for browsing connections and running queries
 
 ---
 
@@ -49,6 +51,9 @@ A modern, minimal Neovim 0.12+ configuration built from scratch using the native
 | [smart-paste.nvim](https://github.com/nemanjamalesija/smart-paste.nvim) | Context-aware paste indentation |
 | [rainbow-delimiters.nvim](https://github.com/hiphish/rainbow-delimiters.nvim) | Rainbow-colored matching delimiters |
 | [vimtex](https://github.com/lervag/vimtex) | LaTeX compilation, viewing, motions, text objects |
+| [claudecode.nvim](https://github.com/coder/claudecode.nvim) | Claude Code integration (toggle, send selections/files, diff review) |
+| [vim-dadbod](https://github.com/tpope/vim-dadbod) | Database connection/query engine |
+| [vim-dadbod-ui](https://github.com/kristijanhusak/vim-dadbod-ui) | UI for browsing connections and running queries |
 
 ---
 
@@ -155,6 +160,28 @@ Managed via Mason with automatic installation where possible. Configured using N
 | `<leader>w=` | Equalize windows |
 | `<C-↑/↓/←/→>` | Resize window |
 
+### AI / Claude Code
+
+| Key | Action |
+|-----|--------|
+| `<leader>ac` | Toggle Claude |
+| `<leader>af` | Focus Claude |
+| `<leader>ar` / `<leader>aC` | Resume / continue Claude session |
+| `<leader>am` | Select Claude model |
+| `<leader>ab` | Add current buffer |
+| `<leader>as` | Send selection to Claude (visual) / add file (explorer buffers) |
+| `<leader>aa` / `<leader>ad` | Accept / deny diff |
+
+### Database (dadbod-ui)
+
+| Key | Action |
+|-----|--------|
+| `<leader>Du` | Toggle DB UI |
+| `<leader>Da` | Add DB connection |
+| `<leader>Df` | Find DB buffer |
+| `<leader>Dr` | Rename DB buffer |
+| `<leader>Dl` | Last query info |
+
 ### Notifications
 
 | Key | Action |
@@ -187,7 +214,7 @@ Managed via Mason with automatic installation where possible. Configured using N
 
 ## Appearance
 
-- **Theme:** kami, switching between light/dark automatically via `auto-dark-mode.nvim`; `vscode2026` also ships as an alternative colorscheme
+- **Theme:** kami, switching between light/dark automatically via `auto-dark-mode.nvim`
 - **Statusline:** Lualine with buffer tabs, diagnostics, git branch/diff
 - **Icons:** mini.icons with Material Icon Theme-inspired colors
 - **Indent guides:** Snacks indent, with mini.indentscope for current-scope highlighting
@@ -231,12 +258,13 @@ Managed via Mason with automatic installation where possible. Configured using N
 │       ├── rainbow.lua
 │       ├── autodark.lua
 │       ├── tex.lua           # vimtex
-│       └── bibtex.lua        # blink-cmp-bibtex
+│       ├── bibtex.lua        # blink-cmp-bibtex
+│       ├── claude.lua        # claudecode.nvim
+│       └── dadbod.lua        # vim-dadbod + vim-dadbod-ui
 ├── ftplugin/
 │   └── tex.lua                # LaTeX-only settings and keymaps
 ├── colors/
-│   ├── kami.lua
-│   └── vscode2026.lua
+│   └── kami.lua
 └── nvim-pack-lock.json        # Plugin lockfile (committed)
 ```
 

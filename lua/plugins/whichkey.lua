@@ -31,15 +31,17 @@ require("which-key").setup({
 })
 
 require("which-key").add({
+  { "<leader>a", group = "AI/Claude" },
   { "<leader>c", group = "code" },
   { "<leader>b", group = "buffer" },
+  { "<leader>D", group = "database", icon = { icon = "󰆼", color = "orange" } },
   { "<leader>g", group = "git" },
   { "<leader>q", group = "quit/session" },
   { "<leader>u", group = "ui/toggle" },
   { "<leader>w", group = "windows" },
   { "<leader>x", group = "diagnostics/quickfix" },
 
-  { "|",         group = "split" },
+  { "|",         group = "split",              icon = { icon = "", color = "blue" } },
 
   { "|v",        "<cmd>vsplit<CR>",             desc = "vertical split" },
   { "|h",        "<cmd>split<CR>",              desc = "horizontal split" },

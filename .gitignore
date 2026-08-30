@@ -1,0 +1,29 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Neovim runtime/session state (not part of the config itself)
+*.log
+.netrwhist
+Session.vim
+sessions/
+
+# Lua/Luarocks
+luac.out
+*.rock
+
+# LaTeX build artifacts (vimtex compiles alongside .tex sources)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

@@ -158,12 +158,16 @@ vim.lsp.config("texlab", {
 
 vim.lsp.config("ltex", {
   on_attach = on_attach,
+  filetypes = { "tex", "plaintex", "markdown" },
   cmd_env = {
     JAVA_TOOL_OPTIONS = "-Djdk.xml.totalEntitySizeLimit=0",
   },
   settings = {
     ltex = {
-      language = "es",
+      -- Auto-detects the language per paragraph, so both Spanish and English get checked.
+      language = "auto",
     },
   },
 })
+
+vim.lsp.enable("ltex")

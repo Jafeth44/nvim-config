@@ -61,6 +61,10 @@
       "rev": "72a05f62c52241bc7441c820eb53946f92b2e6a4",
       "src": "https://github.com/catgoose/nvim-colorizer.lua"
     },
+    "nvim-jls": {
+      "rev": "134c3d03826ef1f521b1012760a54595d9490f43",
+      "src": "https://github.com/idelice/nvim-jls"
+    },
     "nvim-lspconfig": {
       "rev": "684cb45c2faa24ce463b4fe9aaf011bfe1e0fb26",
       "src": "https://github.com/neovim/nvim-lspconfig"

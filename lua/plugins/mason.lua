@@ -24,19 +24,17 @@ require("mason-lspconfig").setup({
     "lua_ls",
     "html",
     "cssls",
-    "jdtls",
     "texlab"
   },
   automatic_installation = true,
+  -- jdtls is a leftover mason package from the old Java setup; nvim-jls
+  -- (plugins/jls.lua) owns Java now, so keep mason from auto-enabling it.
+  automatic_enable = { exclude = { "jdtls" } },
 })
 
 -- General LSP keymaps live in the LspAttach autocmd in config/keymaps.lua;
 -- this on_attach only handles per-client tweaks.
-local on_attach = function(client, buffer)
-  if client.name == "jdtls" then
-    client.server_capabilities.documentHighlightProvider = false
-  end
-end
+local on_attach = function(client, buffer) end
 
 -- Lua
 vim.lsp.config("lua_ls", {
@@ -62,23 +60,7 @@ vim.lsp.config("cssls", { on_attach = on_attach })
 -- C#
 vim.lsp.config("omnisharp", { on_attach = on_attach })
 
--- Java (con soporte de Lombok)
-local lombok_jar = vim.fn.expand("~/.local/share/nvim/mason/packages/jdtls/lombok.jar")
-
-vim.lsp.config("jdtls", {
-  on_attach = on_attach,
-  flags = {
-    allow_incremental_sync = true,
-    debounce_text_changes = 150,
-  },
-  cmd = {
-    "jdtls",
-    "--jvm-arg=-Xms512m",
-    "--jvm-arg=-Xmx2g",
-    "--jvm-arg=-XX:+UseG1GC",
-    "--jvm-arg=-javaagent:" .. lombok_jar, -- ← aquí
-  },
-})
+-- Java is handled by plugins/jls.lua (nvim-jls)
 
 -- Dart (comes with Flutter SDK, not managed by mason)
 vim.lsp.config("dartls", { on_attach = on_attach })
@@ -91,7 +73,6 @@ vim.lsp.enable({
   "html",
   "cssls",
   "roslyn",
-  "jdtls",
   "dartls",
   "sourcekit",
   "texlab",

@@ -67,45 +67,65 @@ require("mini.move").setup({
 })
 require("mini.bufremove").setup()
 require("mini.cursorword").setup()
+
+-- Mismo fork "material" que usa lualine (via nvim-web-devicons), para que el
+-- explorer de snacks (que prioriza mini.icons sobre nvim-web-devicons) muestre
+-- los mismos iconos/colores en vez del set por defecto de mini.icons.
+vim.pack.add({ "https://github.com/DaikyXendo/nvim-material-icon" })
+local devicons = require("nvim-web-devicons")
+devicons.setup({ default = true })
+
+-- Traduce la tabla de iconos de nvim-web-devicons (icon/color/name) al
+-- formato de mini.icons (glyph/hl), reutilizando los grupos de resaltado
+-- "DevIcon<name>" que nvim-web-devicons ya define en su setup().
+local function devicons_to_mini(devicon_table)
+  local out = {}
+  for key, def in pairs(devicon_table) do
+    out[key] = { glyph = def.icon, hl = "DevIcon" .. def.name }
+  end
+  return out
+end
+
+-- Color exacto de icons/folder-node.svg en vscode-material-icon-theme
+-- (carpeta solida en verde con el logo de Node.js superpuesto). Un glyph de
+-- Nerd Font no puede replicar el logo superpuesto, asi que usamos la carpeta
+-- solida ("md-folder") con ese mismo verde. Se reaplica en ColorScheme porque
+-- `vim.cmd.colorscheme(...)` (init.lua) limpia los highlights definidos antes.
+local function set_folder_node_hl()
+  vim.api.nvim_set_hl(0, "MiniIconsFolderNode", { fg = "#8bc34a" })
+end
+set_folder_node_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_folder_node_hl })
+
 require("mini.icons").setup({
-  file = {
-    [".eslintrc.js"] = { glyph = "󰱺", hl = "MiniIconsYellow" },
-    [".node-version"] = { glyph = "", hl = "MiniIconsGreen" },
+  file = vim.tbl_extend("force", devicons_to_mini(devicons.get_icons_by_filename()), {
+    -- No cubiertos todavia por nvim-material-icon.
     [".project"] = { glyph = "󰈮", hl = "MiniIconsGreen" },
-    [".prettierrc"] = { glyph = "", hl = "MiniIconsPurple" },
-    [".yarnrc.yml"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["eslint.config.js"] = { glyph = "󰱺", hl = "MiniIconsYellow" },
-    ["package.json"] = { glyph = "", hl = "MiniIconsGreen" },
-    ["tsconfig.json"] = { glyph = "", hl = "MiniIconsAzure" },
-    ["tsconfig.build.json"] = { glyph = "", hl = "MiniIconsAzure" },
-    ["yarn.lock"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["bun.lock"] = { glyph = "", hl = "MiniIconsGrey" },
-    ["README.md"] = { glyph = "", hl = "MiniIconsGrey" },
-    ["pom.xml"] = { glyph = "", hl = "MiniIconsRed" },
-    ["angular.json"] = { glyph = "", hl = "MiniIconsRed" },
-    ["docker-compose.yml"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["docker-compose.yaml"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["compose.yml"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["compose.yaml"] = { glyph = "", hl = "MiniIconsBlue" },
-  },
-  extension = {
-    ["ts"] = { glyph = "", hl = "MiniIconsAzure" },
+    ["angular.json"] = { glyph = "\u{e753}", hl = "MiniIconsRed" },
+    ["README.md"] = { glyph = "\u{f15c}", hl = "MiniIconsGrey" },
+  }),
+  extension = vim.tbl_extend("force", devicons_to_mini(devicons.get_icons_by_extension()), {
+    -- No cubiertos todavia por nvim-material-icon.
+    ["razor"] = { glyph = "\u{f1fa}", hl = "MiniIconsBlue" },
     ["spec.ts"] = { glyph = "󰙨", hl = "MiniIconsAzure" },
-    ["cs"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["razor"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["cshtml"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["js"] = { glyph = "", hl = "MiniIconsYellow" },
-    ["java"] = { glyph = "", hl = "MiniIconsRed" },
-    ["class"] = { glyph = "", hl = "MiniIconsOrange" },
-    ["dart"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["css"] = { glyph = "", hl = "MiniIconsPurple" },
-    ["sln"] = { glyph = "", hl = "MiniIconsPurple" },
-    ["slnx"] = { glyph = "", hl = "MiniIconsPurple" },
-    ["csproj"] = { glyph = "", hl = "MiniIconsBlue" },
-    ["properties"] = { glyph = "", hl = "MiniIconsGrey" },
-  },
+  }),
   directory = {
-    ["config"] = { glyph = "󱁿", hl = "MiniIconsYellow" }
+    ["config"] = { glyph = "󱁿", hl = "MiniIconsYellow" },
+    -- El glyph por defecto de mini.icons para node_modules es del set "seti"
+    -- (pre Nerd Font v3) y se ve desactualizado.
+    ["node_modules"] = { glyph = "\u{f024b}", hl = "MiniIconsFolderNode" },
+    -- Carpetas comunes de proyectos web que mini.icons no trae por defecto.
+    -- Reutilizan glyphs ya verificados en mini.icons para evitar iconos rotos.
+    ["dist"] = { glyph = "\u{f19fc}", hl = "MiniIconsGrey" },
+    ["public"] = { glyph = "\u{f19f0}", hl = "MiniIconsYellow" },
+    ["assets"] = { glyph = "\u{f024f}", hl = "MiniIconsPurple" },
+    ["images"] = { glyph = "\u{f024f}", hl = "MiniIconsPurple" },
+    ["img"] = { glyph = "\u{f024f}", hl = "MiniIconsPurple" },
+    [".vscode"] = { glyph = "\u{f107f}", hl = "MiniIconsBlue" },
+    ["coverage"] = { glyph = "\u{f178a}", hl = "MiniIconsRed" },
+    ["vendor"] = { glyph = "\u{f0c82}", hl = "MiniIconsYellow" },
+    ["styles"] = { glyph = "\u{f12e3}", hl = "MiniIconsPurple" },
+    [".idea"] = { glyph = "\u{f024b}", hl = "MiniIconsGrey" },
   }
 })
 if not vim.g.vscode then

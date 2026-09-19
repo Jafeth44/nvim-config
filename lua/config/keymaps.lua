@@ -12,6 +12,10 @@ end, { expr = true, silent = true, desc = "Up (wrap-aware)" })
 
 local map = vim.keymap.set
 
+-- Swap G and gg
+map({ "n", "v" }, "G", "gg", { desc = "Go to first line" })
+map({ "n", "v" }, "gg", "G", { desc = "Go to last line" })
+
 -- Explorer
 -- Explorer always on the left
 map("n", "<leader>e", function()

@@ -92,15 +92,6 @@ vim.lsp.config("vtsls", {
 
 vim.lsp.enable("vtsls")
 
--- vim.lsp.config("roslyn", {
---   capabilities = require("blink.cmp").get_lsp_capabilities(),
---   settings = {
---     ["csharp|code_lens"] = {
---       dotnet_enable_references_code_lens = true,
---     },
---   },
--- })
-
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local bufnr = args.buf

@@ -95,8 +95,8 @@ if not is_light then
 
   hi("StatusLine", { fg = fg0, bg = bg0 })
   hi("StatusLineNC", { fg = fg1, bg = bg0 })
-  hi("VertSplit", { fg = fg3, bg = bg1 })
-  hi("WinSeparator", { fg = fg3, bg = bg1 })
+  hi("VertSplit", { fg = fg3 })
+  hi("WinSeparator", { fg = fg3 })
   hi("TabLine", { fg = fg1, bg = bg0 })
   hi("TabLineSel", { fg = fg0, bg = bg1, bold = true })
   hi("TabLineFill", { bg = bg0 })
@@ -411,7 +411,6 @@ if not is_light then
   hi("Directory", { fg = accent })
   hi("Title", { fg = blue, bold = true })
   hi("EndOfBuffer", { fg = fg3 })
-  hi("Winseparator", { fg = fg3 })
 
   -- Rainbow delimiters
   hi("RainbowDelimiterPurple", { fg = "#d2a8ff" })
@@ -450,8 +449,9 @@ else
   -- Foregrounds: cool-dark stack
   local fg0        = "#1a1a1a" -- primary text
   local fg1        = "#5a6472" -- muted / secondary (cool grey, same family as dark comment)
-  local fg2        = "#8a919a" -- line numbers, placeholders
+  local fg2        = "#8a919a" -- placeholders
   local fg3        = "#c8cacc" -- borders, indent guides
+  local fg_gutter  = "#454b52" -- gutter line numbers & split dividers, near-black for legibility on white
 
   -- Token colors — each hue preserved from dark, only L* dropped for contrast
   local purple     = "#6c35b5" -- functions       ← #d2a8ff darkened
@@ -477,9 +477,9 @@ else
 
   hi("YankFlash", { fg = bg1, bg = yellow })
 
-  hi("LineNr", { fg = fg2 })
-  hi("LineNrAbove", { fg = fg3 })
-  hi("LineNrBelow", { fg = fg3 })
+  hi("LineNr", { fg = fg_gutter })
+  hi("LineNrAbove", { fg = fg_gutter })
+  hi("LineNrBelow", { fg = fg_gutter })
   hi("CursorLine", { bg = bg_sel })
   hi("CursorLineNr", { fg = fg0, bold = true })
   hi("SignColumn", {})
@@ -505,8 +505,8 @@ else
 
   hi("StatusLine", { fg = fg0, bg = bg0 })
   hi("StatusLineNC", { fg = fg1, bg = bg3 })
-  hi("VertSplit", { fg = fg3, bg = bg1 })
-  hi("WinSeparator", { fg = fg3, bg = bg1 })
+  hi("VertSplit", { fg = fg_gutter })
+  hi("WinSeparator", { fg = fg_gutter })
   hi("TabLine", { fg = fg1, bg = bg0 })
   hi("TabLineSel", { fg = fg0, bg = bg1, bold = true })
   hi("TabLineFill", { bg = bg0 })
@@ -821,7 +821,6 @@ else
   hi("Directory", { fg = accent })
   hi("Title", { fg = blue, bold = true })
   hi("EndOfBuffer", { fg = fg3 })
-  hi("Winseparator", { fg = fg3 })
 
   -- Rainbow delimiters
   hi("RainbowDelimiterPurple", { fg = purple })

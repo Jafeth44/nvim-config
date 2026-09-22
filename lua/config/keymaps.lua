@@ -16,6 +16,12 @@ local map = vim.keymap.set
 map({ "n", "v" }, "G", "gg", { desc = "Go to first line" })
 map({ "n", "v" }, "gg", "G", { desc = "Go to last line" })
 
+-- In visual mode, make w/W select to the end of the word instead of
+-- jumping to the start of the next one, so "vw" doesn't drag in the
+-- trailing whitespace. Doesn't affect "dw"/"cw" (operator-pending mode).
+map("v", "w", "e", { desc = "Select to end of word" })
+map("v", "W", "E", { desc = "Select to end of WORD" })
+
 -- Explorer
 -- Explorer always on the left
 map("n", "<leader>e", function()

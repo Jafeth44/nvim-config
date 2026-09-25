@@ -91,7 +91,44 @@ map("n", "[[", function()
 end, { desc = "Prev Reference" })
 
 -- Exit
-map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
+-- Ask what to do when there are unsaved buffers instead of erroring out
+-- with E37 ("No write since last change") when closing several files at
+-- once.
+map("n", "<leader>qq", function()
+  local modified = vim.tbl_filter(function(buf)
+    return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].modified
+  end, vim.api.nvim_list_bufs())
+
+  if #modified == 0 then
+    vim.cmd("qa")
+    return
+  end
+
+  local choice = vim.fn.confirm(
+    string.format("%d buffer(s) have unsaved changes.", #modified),
+    "&Save all and quit\n&Discard changes and quit\n&Cancel",
+    3
+  )
+
+  if choice == 1 then
+    vim.cmd("wa")
+    vim.cmd("qa")
+  elseif choice == 2 then
+    vim.cmd("qa!")
+  end
+  -- choice == 3 (or Esc/0): cancel, do nothing
+end, { desc = "Quit All" })
+
+-- Session (persistence.nvim)
+map("n", "<leader>qs", function()
+  require("persistence").load()
+end, { desc = "Restore Session" })
+map("n", "<leader>ql", function()
+  require("persistence").load({ last = true })
+end, { desc = "Restore Last Session" })
+map("n", "<leader>qd", function()
+  require("persistence").stop()
+end, { desc = "Don't Save Session on Exit" })
 
 map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Move to down window" })

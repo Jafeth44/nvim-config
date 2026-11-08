@@ -34,6 +34,7 @@ require("which-key").add({
   { "<leader>a", group = "AI/Claude" },
   { "<leader>c", group = "code" },
   { "<leader>b", group = "buffer" },
+  { "<leader>d", group = "debug" },
   { "<leader>D", group = "database", icon = { icon = "󰆼", color = "orange" } },
   { "<leader>g", group = "git" },
   { "<leader>q", group = "quit/session" },

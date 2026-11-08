@@ -12,7 +12,7 @@ A modern, minimal Neovim 0.12+ configuration built from scratch using the native
 - **Blink.cmp** for fast, fuzzy completion with LSP, path, snippet, and buffer sources — plus bibtex entries when editing LaTeX
 - **Conform.nvim** for per-filetype formatting on save
 - **Mini.icons** for file icons with Material Icon Theme-inspired colors
-- **LaTeX support** via `vimtex` + `texlab`/`ltex` LSPs, continuous compilation, and Skim-based forward/inverse search
+- **LaTeX support** via `vimtex` + `texlab`/`ltex` LSPs, continuous compilation, and Skim (macOS) / zathura (Linux) forward/inverse search
 - **C# support** via `roslyn.nvim` (the Roslyn language server)
 - **Claude Code integration** via `claudecode.nvim` for toggling, sending selections/files, and reviewing diffs from inside Neovim
 - **Database UI** via `vim-dadbod` + `vim-dadbod-ui` for browsing connections and running queries
@@ -46,6 +46,9 @@ A modern, minimal Neovim 0.12+ configuration built from scratch using the native
 | [nui.nvim](https://github.com/MunifTanjim/nui.nvim) | UI component library (noice dependency) |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection for blink.cmp |
 | [roslyn.nvim](https://github.com/seblj/roslyn.nvim) | Roslyn LSP client for C# |
+| [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | rust-analyzer client: runnables, testables, debuggables, macro expansion, hover actions |
+| [crates.nvim](https://github.com/saecki/crates.nvim) | `Cargo.toml` crate versions, features and completion |
+| [nvim-dap](https://github.com/mfussenegger/nvim-dap) + [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui) + [nvim-nio](https://github.com/nvim-neotest/nvim-nio) | Debugger (codelldb for Rust) |
 | [symbol-usage.nvim](https://github.com/Wansmer/symbol-usage.nvim) | Inline reference-count virtual text above symbols |
 | [nvim-ufo](https://github.com/kevinhwang91/nvim-ufo) + [promise-async](https://github.com/kevinhwang91/promise-async) | Treesitter/indent-based folding |
 | [smart-paste.nvim](https://github.com/nemanjamalesija/smart-paste.nvim) | Context-aware paste indentation |
@@ -71,6 +74,7 @@ Managed via Mason with automatic installation where possible. Configured using N
 | Java | `jdtls` (with Lombok agent) |
 | Dart / Flutter | `dartls` (Flutter SDK, not managed by Mason) |
 | Swift | `sourcekit` (Xcode, not managed by Mason) |
+| Rust | `rust-analyzer` via `rustaceanvim` (from rustup, not Mason; clippy on save) |
 | LaTeX | `texlab` (build/diagnostics/format) + `ltex` (grammar, Spanish) |
 
 ---
@@ -197,12 +201,34 @@ Managed via Mason with automatic installation where possible. Configured using N
 | `<leader>qq` | Quit all |
 | `[[` / `]]` | Prev / next word reference |
 
+### Rust (`.rs` buffers only)
+
+| Key | Action |
+|-----|--------|
+| `K` | Hover actions |
+| `<leader>ca` | Code action (rust-analyzer grouped) |
+| `<leader>cd` / `<leader>ce` | Render diagnostic / explain error |
+| `<leader>cR` / `<leader>ct` / `<leader>cD` | Runnables / testables / debuggables |
+| `<leader>cm` | Expand macro |
+| `<leader>cP` / `<leader>co` | Parent module / open `Cargo.toml` |
+| `<leader>cj` | Join lines |
+
+### Debug (nvim-dap)
+
+| Key | Action |
+|-----|--------|
+| `<leader>db` / `<leader>dB` | Toggle / conditional breakpoint |
+| `<leader>dc` | Continue (start) |
+| `<leader>di` / `<leader>do` / `<leader>dO` | Step into / over / out |
+| `<leader>dr` / `<leader>dl` / `<leader>dt` | REPL / run last / terminate |
+| `<leader>du` / `<leader>de` | Toggle UI / eval expression |
+
 ### LaTeX (`.tex` buffers only)
 
 | Key | Action |
 |-----|--------|
 | `<leader>ll` / `<leader>lk` | Compile (continuous) / stop compilation |
-| `<leader>lv` | View / forward-search PDF (Skim) |
+| `<leader>lv` | View / forward-search PDF (Skim / zathura) |
 | `<leader>le` | Show errors (quickfix) |
 | `<leader>lc` / `<leader>lC` | Clean aux files (/ full) |
 | `<leader>lt` | Open table of contents |
@@ -287,6 +313,12 @@ Optional, for LaTeX support:
 
 - A LaTeX distribution providing `latexmk` (e.g. MacTeX)
 - [Skim](https://skim-app.sourceforge.io/) for PDF viewing and forward/inverse search on macOS
+- [zathura](https://pwmt.org/projects/zathura/) (`zathura-pdf-mupdf`) for the same on Linux
+
+Optional, for Rust support:
+
+- `rustup` with the `rust-analyzer`, `rust-src`, `clippy` and `rustfmt` components (on Arch, also symlink `rust-analyzer` → `rustup`, since the package ships no proxy for it)
+- `codelldb` (`:MasonInstall codelldb`) for debugging
 
 Optional, for C# support:
 

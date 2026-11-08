@@ -17,6 +17,7 @@ require("conform").setup({
     dart       = { "dart_format" },
     cs         = { "csharpier" },
     java       = { "google-java-format" },
+    rust       = { "rustfmt" },
   },
   format_on_save = {
     timeout_ms = 500,

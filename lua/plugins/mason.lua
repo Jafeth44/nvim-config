@@ -29,7 +29,8 @@ require("mason-lspconfig").setup({
   automatic_installation = true,
   -- jdtls is a leftover mason package from the old Java setup; nvim-jls
   -- (plugins/jls.lua) owns Java now, so keep mason from auto-enabling it.
-  automatic_enable = { exclude = { "jdtls" } },
+  -- rust_analyzer is owned by rustaceanvim (plugins/rust.lua).
+  automatic_enable = { exclude = { "jdtls", "rust_analyzer" } },
 })
 
 -- General LSP keymaps live in the LspAttach autocmd in config/keymaps.lua;
@@ -113,9 +114,12 @@ vim.lsp.config("texlab", {
         onSave = false, -- VimTeX's -pvc already handles continuous compilation
         forwardSearchAfter = false,
       },
-      forwardSearch = {
+      forwardSearch = vim.fn.has("mac") == 1 and {
         executable = "displayline", -- ships with Skim
         args = { "%l", "%p", "%f" },
+      } or {
+        executable = "zathura",
+        args = { "--synctex-forward", "%l:1:%f", "%p" },
       },
       chktex = {
         onOpenAndSave = true,

@@ -12,7 +12,7 @@ require("ts-install").setup({
     "javascript", "typescript", "tsx",
     "html", "css", "json", "yaml",
     "toml", "markdown", "markdown_inline",
-    "bash", "swift", "dart", "java",
+    "bash", "swift", "dart", "java", "rust", "ron",
   },
   auto_install = true,
 })

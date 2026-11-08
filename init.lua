@@ -25,9 +25,14 @@ vim.g.loaded_tutor_mode_plugin = 1
 vim.g.loaded_spellfile_plugin = 1
 
 -- vimtex global config
-vim.g.vimtex_view_method = "skim"
-vim.g.vimtex_view_skim_sync = 1     -- sync cursor position on view
-vim.g.vimtex_view_skim_activate = 1 -- focus Skim on view
+if vim.fn.has("mac") == 1 then
+  vim.g.vimtex_view_method = "skim"
+  vim.g.vimtex_view_skim_sync = 1     -- sync cursor position on view
+  vim.g.vimtex_view_skim_activate = 1 -- focus Skim on view
+else
+  -- zathura_simple skips xdotool, which can't see native Wayland windows
+  vim.g.vimtex_view_method = "zathura_simple"
+end
 
 vim.g.vimtex_compiler_method = "latexmk"
 vim.g.vimtex_compiler_latexmk = {

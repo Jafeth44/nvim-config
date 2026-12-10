@@ -34,7 +34,18 @@ require("lualine").setup({
   },
   sections = {
     lualine_a = {
-      "mode",
+      {
+        "mode",
+        fmt = function(str)
+          local icon = ""
+          if str:match("^TERMINAL") then
+            icon = ""
+          elseif str:match("^COMMAND") or str == "EX" then
+            icon = ""
+          end
+          return icon .. " " .. str
+        end,
+      },
     },
     -- lualine_b = { "branch", "diff", "diagnostics" },
     lualine_b = {

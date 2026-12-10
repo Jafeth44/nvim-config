@@ -67,6 +67,6 @@ require("symbol-usage").setup({
     vim.lsp.protocol.SymbolKind.Interface,
   },
   disable = {
-    filetypes = { "html" }
+    filetypes = { "html", "astro" }
   }
 })

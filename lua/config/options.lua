@@ -58,6 +58,42 @@ vim.opt.path:append("**")               -- include subdirs in search
 vim.opt.selection = "inclusive"         -- include last char in selection
 vim.opt.mouse = "a"                     -- enable mouse support
 vim.opt.clipboard:append("unnamedplus") -- use system clipboard
+
+-- Dentro de Rex (local o remoto) se usa OSC 52: Rex lleva la copia hasta el
+-- portapapeles de la máquina del cliente Rex (p. ej. el Mac), sea cual sea el
+-- servidor. wl-copy aquí escribiría en el portapapeles de GNOME de esta máquina.
+local in_rex = vim.env.REX_BLOCK ~= nil or vim.env.TERM_PROGRAM == "rex"
+
+-- En GNOME/Wayland, wl-paste a veces se queda colgado y congela nvim.
+-- Se envuelve en `timeout` para que nunca bloquee más de 1 segundo.
+if not in_rex and vim.env.WAYLAND_DISPLAY and vim.fn.executable("wl-paste") == 1 then
+  vim.g.clipboard = {
+    name = "wl-clipboard-timeout",
+    copy = {
+      ["+"] = { "wl-copy", "--type", "text/plain" },
+      ["*"] = { "wl-copy", "--primary", "--type", "text/plain" },
+    },
+    paste = {
+      ["+"] = { "timeout", "1", "wl-paste", "--no-newline" },
+      ["*"] = { "timeout", "1", "wl-paste", "--no-newline", "--primary" },
+    },
+    cache_enabled = 1,
+  }
+elseif in_rex or not vim.env.DISPLAY then
+  -- En Rex o sin display gráfico (p. ej. por SSH): OSC 52 para copiar al
+  -- portapapeles del terminal cliente. Ni Rex ni la mayoría de terminales
+  -- responden a lecturas OSC 52, así que "+p usa el registro sin nombre;
+  -- para pegar del sistema usa Cmd+V / Ctrl+Shift+V (bracketed paste).
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+  end
+  vim.g.clipboard = {
+    name = "osc52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
 vim.opt.modifiable = true               -- allow buffer modifications
 
 vim.opt.splitbelow = true               -- horizontal splits go below
